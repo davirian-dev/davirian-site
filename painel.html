@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <!-- Favicon e Ícones para Abas do Navegador -->
+  <link rel="icon" type="image/png" sizes="32x32" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/favicon-32x32.png">
+
+  <!-- Open Graph / Meta Preview para WhatsApp, Telegram e Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://comunidade-davirian-fut-e-gamer.vercel.app/">
+  <meta property="og:title" content="Comunidade Davirian Fut e Gamer | Davi Rian">
+  <meta property="og:description" content="Comunidade oficial de games, futebol, lives e resenha em Salvador e região com Davi Rian.">
+  <meta property="og:image" content="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/og_preview_1200x630.png">
+  <meta property="og:image:secure_url" content="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/og_preview_1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Comunidade Davirian">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://comunidade-davirian-fut-e-gamer.vercel.app/">
+  <meta name="twitter:title" content="Comunidade Davirian Fut e Gamer | Davi Rian">
+  <meta name="twitter:description" content="Comunidade oficial de games, futebol, lives e resenha em Salvador e região com Davi Rian.">
+  <meta name="twitter:image" content="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/og_preview_1200x630.png">
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Criador | Davi Rian Dashboard</title>
+  <meta name="description" content="Painel de controle e métricas da comunidade Davi Rian. Gestão de subgrupos, links, orçamentos e canais.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos específicos do Painel */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 72px);
+      background: var(--bg-main);
+    }
+    @media (max-width: 900px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dash-sidebar {
+      background: #0d120f;
+      border-right: 1px solid var(--border-color);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dash-user-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+    .dash-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+    .dash-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+    .dash-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+    }
+    .dash-nav-btn.active {
+      background: var(--primary);
+      color: #060907;
+      font-weight: 700;
+    }
+    .dash-content {
+      padding: 32px;
+      overflow-y: auto;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-card:hover {
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .stat-sub {
+      font-size: 0.85rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .table-container {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .dash-table th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .dash-table td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+    }
+    .badge-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-status.active {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Barra de Navegação -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-badge">⚡</span>
+        <span>DAVI RIAN</span>
+        <span style="font-size: 0.75rem; color: var(--primary); font-weight: 700; background: rgba(34, 197, 94, 0.15); padding: 2px 8px; border-radius: 6px; margin-left: 6px;">PAINEL</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">← Voltar ao Site Oficial</a>
+        <a href="preview.html" target="_blank">Simulador de Telas 📱</a>
+        <a href="recomendacoes.html">Recomendações</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Layout do Painel -->
+  <div class="dashboard-layout">
+    <!-- Barra Lateral -->
+    <aside class="dash-sidebar">
+      <div class="dash-user-card">
+        <img src="assets/davi_rian_oficial.jpg" alt="Davi Rian" class="dash-avatar">
+        <div>
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">Davi Rian</div>
+          <div style="font-size: 0.78rem; color: var(--primary); font-weight: 600;">Administrador / Criador</div>
+        </div>
+      </div>
+
+      <button class="dash-nav-btn active" onclick="switchTab('visao-geral', this)">
+        <span>📊</span> Visão Geral
+      </button>
+      <button class="dash-nav-btn" onclick="switchTab('grupos', this)">
+        <span>💬</span> Gestão de Grupos (20)
+      </button>
+      <button class="dash-nav-btn" onclick="switchTab('orcamentos', this)">
+        <span>💼</span> Orçamentos & Serviços
+      </button>
+      <button class="dash-nav-btn" onclick="switchTab('conteudo', this)">
+        <span>🎬</span> Canais & Conteúdo
+      </button>
+      <button class="dash-nav-btn" onclick="switchTab('apoio-pix', this)">
+        <span>💚</span> Chave PIX & LivePix
+      </button>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="dash-content">
+      
+      <!-- ABA 1: Visão Geral -->
+      <div id="tab-visao-geral" class="tab-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: gap: 16px;">
+          <div>
+            <h1 style="font-size: 1.8rem; margin-bottom: 4px;">Painel de Controle da Comunidade</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Resumo em tempo real de membros, grupos e canais oficiais.</p>
+          </div>
+          <a href="preview.html" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.88rem;">
+            📱 Abrir Simulador Mobile/Desktop
+          </a>
+        </div>
+
+        <!-- Estatísticas Principais -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Membros Ativos</span>
+            <span class="stat-value">200+</span>
+            <span class="stat-sub">🟢 Comunidade no WhatsApp</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Subgrupos Ativos</span>
+            <span class="stat-value">20</span>
+            <span class="stat-sub">⚽ 7 Futebol · 🎮 7 Games · 💼 6 Tech</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Canais Oficiais</span>
+            <span class="stat-value">3</span>
+            <span class="stat-sub">⚽ Davi Rian Fut · 🎮 Gamer · 👤 Pessoal</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Status do Servidor</span>
+            <span class="stat-value" style="color: var(--primary); font-size: 1.5rem;">ONLINE ⚡</span>
+            <span class="stat-sub">Porta 3000 + Túnel Cloudflare Ativo</span>
+          </div>
+        </div>
+
+        <!-- Ações Rápidas -->
+        <div class="dash-card">
+          <h2 style="font-size: 1.25rem; margin-bottom: 16px;">Ações Rápidas para o Criador</h2>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.88rem;">
+              💬 Abrir Comunidade WhatsApp
+            </a>
+            <a href="https://t.me/davirianoficial" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.88rem;">
+              📢 Abrir Canal Telegram
+            </a>
+            <a href="https://linktr.ee/davirianfut" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.88rem;">
+              ⚽ Linktree Futebol
+            </a>
+            <a href="https://linktr.ee/daviriangamer" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.88rem;">
+              🎮 Linktree Gamer
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 2: Gestão de Grupos -->
+      <div id="tab-grupos" class="tab-panel" style="display: none;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Subgrupos e Canais Conectados</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Todos os 20 subgrupos com links diretos e plataformas associadas.</p>
+
+        <div class="dash-card">
+          <div class="table-container">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Subgrupo</th>
+                  <th>Categoria</th>
+                  <th>Plataforma</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>⚽ Resenha do Futebol Baiano</strong></td>
+                  <td>Futebol</td>
+                  <td>WhatsApp</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>⚽ Freestyle & Dribles</strong></td>
+                  <td>Futebol</td>
+                  <td>WhatsApp</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>⚽ Peladas & X1 Salvador</strong></td>
+                  <td>Futebol</td>
+                  <td>WhatsApp</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>🎮 CS2 Competitivo & Premier</strong></td>
+                  <td>Games</td>
+                  <td>WhatsApp & Discord</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>🎮 EA FC & Ultimate Team</strong></td>
+                  <td>Games</td>
+                  <td>WhatsApp</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>💻 Setup PC & Otimização de FPS</strong></td>
+                  <td>Tecnologia</td>
+                  <td>WhatsApp</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://chat.whatsapp.com/GzB9t7x0j2440U37N2Rz4Q" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>💻 ADS & Estudos de Programação</strong></td>
+                  <td>Tecnologia</td>
+                  <td>Telegram & WhatsApp</td>
+                  <td><span class="badge-status active">Ativo</span></td>
+                  <td><a href="https://t.me/davirianoficial" target="_blank" style="color: var(--primary);">Entrar →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: Orçamentos -->
+      <div id="tab-orcamentos" class="tab-panel" style="display: none;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Funil de Orçamentos WhatsApp</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Serviços oferecidos com a calculadora interativa integrada do site.</p>
+
+        <div class="dash-card">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 8px; border: 1px solid var(--border-color);">
+              <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 6px;">🌐 Sites & Landing Pages</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Sites institucionais rápidos, responsivos, sem dependência pesada e prontos para conversão.</p>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 8px; border: 1px solid var(--border-color);">
+              <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 6px;">🐍 Automação em Python</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Scripts para extrair dados, automatizar tarefas diárias e integrar serviços e planilhas.</p>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: 8px; border: 1px solid var(--border-color);">
+              <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 6px;">🛠️ Otimização de PC & Setup</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Ajustes de Windows/Linux para máximo FPS, menor latência e configuração ideal de gravação no OBS.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 4: Canais & Conteúdo -->
+      <div id="tab-conteudo" class="tab-panel" style="display: none;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Meus Canais & Hubs</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Acesso direto às páginas de publicação e perfis públicos.</p>
+
+        <div class="dash-card">
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+            <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 10px;">
+              <span>⚽ <strong>Davi Rian Futebol</strong> (Humor, freestyle e Salvador)</span>
+              <a href="https://linktr.ee/davirianfut" target="_blank" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem;">Acessar Redes</a>
+            </li>
+            <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 10px;">
+              <span>🎮 <strong>Davi Rian Gamer</strong> (CS2, EA FC, clássicos)</span>
+              <a href="https://linktr.ee/daviriangamer" target="_blank" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem;">Acessar Redes</a>
+            </li>
+            <li style="display: flex; justify-content: space-between; align-items: center;">
+              <span>👤 <strong>Perfil Pessoal</strong> (ADS, rotina e treinos)</span>
+              <a href="https://linktr.ee/daviriann" target="_blank" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem;">Acessar Redes</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ABA 5: PIX & LivePix -->
+      <div id="tab-apoio-pix" class="tab-panel" style="display: none;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Dados de Apoio & LivePix</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Chave PIX e conta cadastrada para lives e apoiadores.</p>
+
+        <div class="dash-card">
+          <div style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); padding: 24px;">
+            <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 8px;">Chave PIX Oficial (Telefone)</div>
+            <div style="font-size: 1.8rem; font-family: monospace; font-weight: 700; color: var(--primary); margin-bottom: 16px;">71981223348</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">Banco: Mercado Pago / Instituição Bancária associada ao número.</p>
+            <a href="https://livepix.gg/davirian" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.88rem;">
+              Abrir Página do LivePix →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.style.display = 'none';
+      });
+      document.querySelectorAll('.dash-nav-btn').forEach(b => {
+        b.classList.remove('active');
+      });
+      const activePanel = document.getElementById('tab-' + tabId);
+      if (activePanel) {
+        activePanel.style.display = 'block';
+      }
+      if (btn) {
+        btn.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

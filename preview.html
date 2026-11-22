@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <!-- Favicon e Ícones para Abas do Navegador -->
+  <link rel="icon" type="image/png" sizes="32x32" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/favicon-32x32.png">
+
+  <!-- Open Graph / Meta Preview para WhatsApp, Telegram e Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://comunidade-davirian-fut-e-gamer.vercel.app/">
+  <meta property="og:title" content="Comunidade Davirian Fut e Gamer | Davi Rian">
+  <meta property="og:description" content="Comunidade oficial de games, futebol, lives e resenha em Salvador e região com Davi Rian.">
+  <meta property="og:image" content="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/og_preview_1200x630.png">
+  <meta property="og:image:secure_url" content="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/og_preview_1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Comunidade Davirian">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://comunidade-davirian-fut-e-gamer.vercel.app/">
+  <meta name="twitter:title" content="Comunidade Davirian Fut e Gamer | Davi Rian">
+  <meta name="twitter:description" content="Comunidade oficial de games, futebol, lives e resenha em Salvador e região com Davi Rian.">
+  <meta name="twitter:image" content="https://comunidade-davirian-fut-e-gamer.vercel.app/assets/og_preview_1200x630.png">
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Dispositivos | Davi Rian</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #090c0a;
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Top Bar Control */
+    .topbar {
+      background: #111613;
+      border-bottom: 1px solid #1f2822;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #22c55e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-mode {
+      background: #1a221d;
+      border: 1px solid #28362d;
+      color: #9ca3af;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-mode:hover, .btn-mode.active {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #22c55e;
+    }
+
+    /* Viewer Container */
+    .viewport-container {
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      overflow-x: auto;
+    }
+
+    /* Device Mockups */
+    .device-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+    .device-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #87948a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Mobile Frame */
+    .mobile-mockup {
+      width: 390px;
+      height: 780px;
+      background: #000;
+      border-radius: 46px;
+      border: 10px solid #1f2421;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    .mobile-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 24px;
+      background: #1f2421;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      z-index: 10;
+    }
+
+    /* Desktop Frame */
+    .desktop-mockup {
+      width: 1050px;
+      height: 780px;
+      background: #000;
+      border-radius: 16px;
+      border: 8px solid #1f2421;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .desktop-header {
+      background: #151a17;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 6px;
+      border-bottom: 1px solid #242c26;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0a0d0b;
+    }
+
+    /* Modes */
+    body.mode-desktop .device-card.mobile { display: none; }
+    body.mode-mobile .device-card.desktop { display: none; }
+  </style>
+
+</head>
+<body class="mode-side">
+
+  <div class="topbar">
+    <div class="brand-title">
+      <span>⚡ Davi Rian | Visualizador Interativo</span>
+    </div>
+    
+    <div class="controls">
+      <button class="btn-mode active" onclick="setMode('side')">Lado a Lado (Comparativo)</button>
+      <button class="btn-mode" onclick="setMode('desktop')">🖥️ Apenas Computador</button>
+      <button class="btn-mode" onclick="setMode('mobile')">📱 Apenas Celular</button>
+    </div>
+  </div>
+
+  <div class="viewport-container">
+    
+    <!-- Mobile Device -->
+    <div class="device-card mobile">
+      <div class="device-label">📱 Celular (iPhone / Galaxy)</div>
+      <div class="mobile-mockup">
+        <div class="mobile-notch"></div>
+        <iframe src="index.html" title="Visualização Mobile"></iframe>
+      </div>
+    </div>
+
+    <!-- Desktop Device -->
+    <div class="device-card desktop">
+      <div class="device-label">🖥️ Computador (Desktop)</div>
+      <div class="desktop-mockup">
+        <div class="desktop-header">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span style="font-size: 11px; color: #6b7280; margin-left: 12px; font-family: monospace;">https://davirian.com.br</span>
+        </div>
+        <iframe src="index.html" title="Visualização Desktop"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setMode(mode) {
+      document.body.className = 'mode-' + mode;
+      document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://comunidade-davirian-fut-e-gamer.vercel.app/sitemap.xml
