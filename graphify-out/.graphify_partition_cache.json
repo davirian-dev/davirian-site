@@ -1,0 +1,1 @@
+{"version": 1, "topology_hash": "v1:d0377357a95964a73fd194038eef91e581f346160fb61e4011199b700b444e33", "communities": {"0": ["script", "script_applyfilters", "script_showtoast", "script_updatebudgetmessage"], "1": ["script_animatecounter", "script_animatecounter_step"], "2": ["vercel", "vercel_headers"]}}

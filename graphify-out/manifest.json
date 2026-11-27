@@ -1,0 +1,62 @@
+{
+  "script.js": {
+    "mtime": 1795564121.5669007,
+    "seen": 1795721436.642784,
+    "ast_hash": "739357cb974b3c18010b87008c87f592",
+    "semantic_hash": "739357cb974b3c18010b87008c87f592"
+  },
+  "vercel.json": {
+    "mtime": 1795564121.5702293,
+    "seen": 1795721436.642784,
+    "ast_hash": "c46b605cc6da12a23c6c2d92d37e644b",
+    "semantic_hash": "c46b605cc6da12a23c6c2d92d37e644b"
+  },
+  "assets/futebol/davi_video_fut_horizontal_1280x720.mp4": {
+    "mtime": 1795564121.3176975,
+    "seen": 1795721436.642784,
+    "ast_hash": "95493507221bfd9a082cd7308cc54a14",
+    "semantic_hash": "95493507221bfd9a082cd7308cc54a14"
+  },
+  "assets/futebol/davi_video_fut_vertical_720x1280.mp4": {
+    "mtime": 1795564121.3815563,
+    "seen": 1795721436.642784,
+    "ast_hash": "4ff91de32855365e48b1f12d3b1a1d3b",
+    "semantic_hash": "4ff91de32855365e48b1f12d3b1a1d3b"
+  },
+  "assets/gamer/davi_video_gamer_horizontal_1280x720.mp4": {
+    "mtime": 1795564121.4382763,
+    "seen": 1795721436.642784,
+    "ast_hash": "2d05702d04481bcc848943b88b93aca1",
+    "semantic_hash": "2d05702d04481bcc848943b88b93aca1"
+  },
+  "assets/gamer/davi_video_gamer_vertical_720x1280.mp4": {
+    "mtime": 1795564121.4707367,
+    "seen": 1795721436.642784,
+    "ast_hash": "853e95bb1793585d7c2b2825285569e1",
+    "semantic_hash": "853e95bb1793585d7c2b2825285569e1"
+  },
+  "assets/videos/davi_dev_ai_analytics.mp4": {
+    "mtime": 1795564121.4944317,
+    "seen": 1795721436.642784,
+    "ast_hash": "fe020c59745fed01bbcce24dcd373624",
+    "semantic_hash": "fe020c59745fed01bbcce24dcd373624"
+  },
+  "assets/videos/davi_dev_studying_code.mp4": {
+    "mtime": 1795564121.501868,
+    "seen": 1795721436.642784,
+    "ast_hash": "46d95ccd178f109e1889cfca4a57529e",
+    "semantic_hash": "46d95ccd178f109e1889cfca4a57529e"
+  },
+  "assets/videos/davi_dev_timeline_editing.mp4": {
+    "mtime": 1795564121.517773,
+    "seen": 1795721436.642784,
+    "ast_hash": "045216b36e91383d4d03d913615c7cfc",
+    "semantic_hash": "045216b36e91383d4d03d913615c7cfc"
+  },
+  "assets/videos/davi_dev_workstation_typing.mp4": {
+    "mtime": 1795564121.5265777,
+    "seen": 1795721436.642784,
+    "ast_hash": "2887ebb57aed89655cd579553971be7b",
+    "semantic_hash": "2887ebb57aed89655cd579553971be7b"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "communities": {
+    "0": [
+      "script",
+      "script_applyfilters",
+      "script_showtoast",
+      "script_updatebudgetmessage"
+    ],
+    "1": [
+      "script_animatecounter",
+      "script_animatecounter_step"
+    ],
+    "2": [
+      "vercel",
+      "vercel_headers"
+    ]
+  },
+  "cohesion": {
+    "0": 0.5,
+    "1": 1.0,
+    "2": 1.0
+  },
+  "gods": [
+    {
+      "id": "script_animatecounter",
+      "label": "animateCounter()",
+      "degree": 2
+    },
+    {
+      "id": "vercel_headers",
+      "label": "headers",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
