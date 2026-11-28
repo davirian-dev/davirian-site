@@ -63,6 +63,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
@@ -70,7 +71,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -154,8 +155,10 @@ a {
   align-items: center;
   gap: 12px;
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -170,19 +173,21 @@ a {
   font-size: 1rem;
   font-weight: 900;
   box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+  flex-shrink: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   list-style: none;
 }
 
 .nav-links a {
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: var(--transition);
 }
 
@@ -199,6 +204,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   transition: var(--transition);
 }
 
@@ -275,6 +281,35 @@ a {
   transform: translateY(-2px);
   box-shadow: 0 12px 35px rgba(34, 197, 94, 0.5);
   background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 15px 28px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .hero-note {
@@ -567,7 +602,7 @@ a {
    ========================================================================== */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   gap: 20px;
   margin-bottom: 40px;
 }
@@ -1387,6 +1422,88 @@ a {
 }
 
 /* ==========================================================================
+   Dev & Tech Projects Showcase
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-highlight);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.project-card h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.project-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-link {
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 900px) {
@@ -1402,27 +1519,66 @@ a {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
   .nav-links {
     position: fixed;
     top: 72px;
     left: 0;
     width: 100%;
-    background: var(--bg-card);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(18, 23, 20, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
     flex-direction: column;
-    padding: 24px;
-    gap: 16px;
-    transform: translateY(-120%);
-    transition: transform 0.3s ease;
+    align-items: flex-start;
+    padding: 20px 24px 28px;
+    gap: 14px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 99;
   }
   .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
   .mobile-toggle {
     display: block;
   }
   .hero {
-    padding: 130px 0 60px 0;
+    padding: 130px 0 80px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-actions {
+    bottom: 12px;
+    right: 12px;
+  }
+  .btn-float-whatsapp {
+    width: 46px;
+    height: 46px;
+    font-size: 1.4rem;
+  }
+  .hero {
+    padding: 88px 0 88px 0;
+  }
+  .hero h1 {
+    margin-bottom: 14px;
+  }
+  .hero-subtitle {
+    margin-bottom: 24px;
+  }
+  .btn-primary,
+  .btn-secondary {
+    padding: 13px 22px;
+    font-size: 0.95rem;
   }
 }
