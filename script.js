@@ -328,3 +328,14 @@ function showToast(message) {
 
   render();
 })();
+
+// Profitize Pattern: Spotlight Hover nos Cards de Projetos & Serviços
+document.querySelectorAll('.project-card, .service-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
