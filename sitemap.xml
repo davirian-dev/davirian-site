@@ -1,21 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://comunidade-davirian-fut-e-gamer.vercel.app/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://davirian.live/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://comunidade-davirian-fut-e-gamer.vercel.app/privacidade.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://davirian.live/privacidade.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://comunidade-davirian-fut-e-gamer.vercel.app/termos.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://davirian.live/termos.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://davirian.live/recomendacoes.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
