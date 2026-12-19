@@ -1,0 +1,43 @@
+{
+  "name": "Davirian FutGamer · Comunidade Oficial",
+  "short_name": "Davirian",
+  "description": "Comunidade oficial FutGamer: grupos vivos, torneios X1 valendo Pix, ranking, jornal, Bola na Rede e FutStore Brasil.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Torneios X1",
+      "short_name": "Torneios",
+      "url": "/torneios/"
+    },
+    {
+      "name": "Ranking & XP",
+      "short_name": "Ranking",
+      "url": "/jogadores/"
+    },
+    {
+      "name": "Jornal FutGamer",
+      "short_name": "Jornal",
+      "url": "/jornal/"
+    }
+  ]
+}

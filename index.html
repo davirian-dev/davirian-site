@@ -40,7 +40,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Davirian · Comunidade FutGamer & Soluções Tech | Davi Rian</title>
   <meta name="description" content="Comunidade oficial de games, futebol freestyle e networking em Salvador — além de projetos web, bots, automações e serviços tech de Davi Rian.">
-  <meta name="theme-color" content="#0a0d0b">
+  <meta name="theme-color" content="#071426">
+  <link rel="manifest" href="/manifest.webmanifest">
   
   <!-- Open Graph / Redes Sociais -->
   <!-- redesign 16/12: CSS da home inline abaixo; style.css segue nas outras páginas -->
@@ -245,7 +246,7 @@ h2{font-size:clamp(1.9rem,6vw,3rem);font-weight:900;letter-spacing:-.02em;margin
 .sala p{color:var(--dim);line-height:1.55;font-size:.95rem;flex:1}
 .btn-sala{align-self:flex-start;background:var(--acc);color:#071426;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:13px}
 .bento{display:grid;gap:14px}
-@media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr)}.b-big{grid-column:span 2;grid-row:span 2}.b-wide{grid-column:span 2}}
+@media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr)}.b-big{grid-column:span 2;grid-row:span 2}.b-wide{grid-column:span 2}.b-full{grid-column:1/-1}}
 .bcard{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;text-decoration:none;color:var(--tx)}
 .bcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .bcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(4,13,26,.92))}
@@ -276,7 +277,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 </head>
 <body>
 <header><div class="nav"><span class="logo">DR · <b>Davirian</b> FutGamer</span>
-<nav><a href="#salas">Grupos</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a>
+<nav><a href="#salas">Grupos</a><a href="/torneios/">Torneios</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a>
 <a class="cta" href="https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY" target="_blank" rel="noopener">Entrar ⚡</a></nav></div></header>
 
 <div class="wrap"><section class="hero">
@@ -369,6 +370,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 <p>Perfil do jogador com patente, nível, XP, moedas e o ranking da semana da comunidade.</p></a>
 <a class="bcard" href="/jornal/"><span class="tag">No ar</span><h3>📰 Jornal FutGamer</h3>
 <p>As notícias e resenhas da comunidade em edição própria: manchetes, top da semana e aniversariantes.</p></a>
+<a class="bcard b-full" href="/torneios/"><span class="tag">Valendo Pix</span><h3>🏆 Torneios Relâmpago X1 (PSP · PS2 · Bola na Rede)</h3>
+<p>Mata-mata em 1 noite com inscrição no Pix, chaveamento ao vivo, 80% do pote pro campeão na hora e cupom exclusivo na FutStore.</p></a>
 </div></section>
 
 <section class="blk" id="como"><p class="kicker">Como funciona</p>
@@ -390,6 +393,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 <strong style="color:var(--tx)">DR · Davirian FutGamer &amp; Tech</strong><br>
 Davi Rian · Salvador, BA — Comunidade, jogos, futebol e desenvolvimento web.
 <div class="flinks">
+<a href="/torneios/">Torneios X1</a>
 <a href="https://bolanarede.davirian.live">Bola na Rede</a>
 <a href="https://loja.davirian.live">FutStore</a>
 <a href="https://bot.davirian.live">Davi Bot</a>
@@ -418,5 +422,6 @@ document.querySelectorAll('.deck-wrap').forEach(function(w,i){
 (function(){var bar=document.querySelector('.cta-bar'),f=document.querySelector('footer');
 if(!bar||!f||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('oculta',e.isIntersecting);});},{threshold:.05}).observe(f);})();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
 </script></body>
 </html>

@@ -1,0 +1,57 @@
+{
+  "edicao": "Edição #1",
+  "titulo": "Torneio Relâmpago X1",
+  "subtitulo": "Mata-mata em 1 noite · 80% do pote vai direto pro Pix do campeão na hora",
+  "jogo": "PES 2014 / PPSSPP Online",
+  "plataforma": "PSP Online (Celular ou PC)",
+  "status": "Inscrições Abertas",
+  "dataHora": "Em breve · Sábado às 20h (Brasília)",
+  "inscricaoValor": "R$ 10,00",
+  "premiacaoValor": "R$ 64,00 no Pix",
+  "divisao": "80% Campeão · 20% Organização",
+  "totalVagas": 8,
+  "chavePix": "71981223348",
+  "titularPix": "Davi Rian (apenas chave Pix)",
+  "whatsappNumero": "557196815876",
+  "grupoComunidade": "https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY",
+  "cupomFutStore": "TORNEIO10",
+  "futStoreUrl": "https://loja.davirian.live",
+  "servidorOnline": {
+    "badge": "Servidor BR · Ping Baixo",
+    "titulo": "Como jogar online (PPSSPP / Retrô)",
+    "descricao": "Usamos servidor brasileiro de baixa latência (PPSSPP Ad-Hoc no celular/PC ou Parsec/Radmin no PC). O endereço exato da sala é liberado no grupo 30 minutos antes do torneio.",
+    "passos": [
+      "Instale o emulador oficial (PPSSPP na Play Store/PC ou Parsec no PC).",
+      "Entre no grupo oficial da comunidade para receber o IP do servidor BR da edição.",
+      "Teste a conexão 15 minutos antes do início e aguarde sua chamada na chave."
+    ]
+  },
+  "proximasModalidades": [
+    { "nome": "PPSSPP Online (PSP)", "detalhe": "PES, FIFA Street, Dragon Ball e clássicos no celular ou PC" },
+    { "nome": "Bola na Rede X1", "detalhe": "Duelos direto no navegador em bolanarede.davirian.live" },
+    { "nome": "PS2 / PC Netplay", "detalhe": "PES clássico e jogos de futebol via Parsec / Radmin BR" },
+    { "nome": "Mobile & Free Fire", "detalhe": "X1 rápido e salas personalizadas da comunidade" }
+  ],
+  "regras": [
+    "Vaga garantida apenas após envio do Pix e comprovante no WhatsApp.",
+    "Tolerância máxima de 10 minutos após a chamada da partida (passou = W.O.).",
+    "Print obrigatório do placar final enviado no grupo logo após o apito.",
+    "Empate no tempo normal vai para prorrogação e pênaltis (ou gol de ouro).",
+    "Premiação paga via Pix na hora ao campeão, com comprovante no grupo."
+  ],
+  "inscritos": [],
+  "chaveamento": {
+    "quartas": [
+      { "id": "QF1", "p1": "Vaga 1", "g1": "-", "p2": "Vaga 2", "g2": "-" },
+      { "id": "QF2", "p1": "Vaga 3", "g1": "-", "p2": "Vaga 4", "g2": "-" },
+      { "id": "QF3", "p1": "Vaga 5", "g1": "-", "p2": "Vaga 6", "g2": "-" },
+      { "id": "QF4", "p1": "Vaga 7", "g1": "-", "p2": "Vaga 8", "g2": "-" }
+    ],
+    "semis": [
+      { "id": "SF1", "p1": "Vencedor QF1", "g1": "-", "p2": "Vencedor QF2", "g2": "-" },
+      { "id": "SF2", "p1": "Vencedor QF3", "g1": "-", "p2": "Vencedor QF4", "g2": "-" }
+    ],
+    "final": { "id": "FINAL", "p1": "Vencedor SF1", "g1": "-", "p2": "Vencedor SF2", "g2": "-" },
+    "campeao": "A definir"
+  }
+}
