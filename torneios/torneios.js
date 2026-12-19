@@ -124,6 +124,8 @@
     if (futLink && data.futStoreUrl) futLink.href = data.futStoreUrl;
     var comLink = document.getElementById('link-comunidade');
     if (comLink && data.grupoComunidade) comLink.href = data.grupoComunidade;
+    var tgLink = document.getElementById('link-telegram');
+    if (tgLink && data.grupoTelegram) tgLink.href = data.grupoTelegram;
 
     var inscritos = Array.isArray(data.inscritos) ? data.inscritos : [];
     var totalVagas = Number(data.totalVagas) || 8;
