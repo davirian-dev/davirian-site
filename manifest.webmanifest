@@ -30,6 +30,11 @@
       "url": "/torneios/"
     },
     {
+      "name": "Sorteador de Peladas",
+      "short_name": "Pelada",
+      "url": "/pelada/"
+    },
+    {
       "name": "Ranking & XP",
       "short_name": "Ranking",
       "url": "/jogadores/"

@@ -1,8 +1,10 @@
-const CACHE_NAME = 'davirian-pwa-v1';
+const CACHE_NAME = 'davirian-pwa-v2';
 const CORE_ASSETS = [
   '/',
   '/torneios/',
   '/torneios/torneios.js',
+  '/pelada/',
+  '/pelada/pelada.js',
   '/manifest.webmanifest',
   '/assets/apple-touch-icon.png',
   '/assets/favicon-32x32.png'

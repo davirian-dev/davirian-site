@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#071426">
+  <title>Sorteador de Peladas &amp; Fardamento · Davirian FutGamer</title>
+  <meta name="description" content="Cole a lista do WhatsApp, sorteie times equilibrados por estrelas, controle o cronômetro da pelada e peça orçamento de fardamento na FutStore Brasil.">
+  <link rel="canonical" href="https://davirian.live/pelada/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://davirian.live/pelada/">
+  <meta property="og:title" content="Sorteador de Peladas · Comunidade Davirian">
+  <meta property="og:description" content="Sorteie times equilibrados por nível, copie a escalação pro WhatsApp e faça o fardamento do seu time na FutStore.">
+  <meta property="og:image" content="https://davirian.live/assets/og_preview_1200x630.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --bg:#071426;
+      --bg2:#0b1e38;
+      --card:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.13);
+      --tx:#f2f7ff;
+      --dim:#a9bed8;
+      --green:#22e07a;
+      --cyan:#38bdf8;
+      --orange:#ffb02e;
+    }
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      background:
+        radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.24),transparent 60%),
+        radial-gradient(800px 500px at -10% 30%,rgba(34,224,122,.16),transparent 60%),
+        linear-gradient(180deg,var(--bg2),var(--bg) 40%);
+      color:var(--tx);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{max-width:1120px;margin:auto;padding:0 18px}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(7,20,38,.78);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;gap:14px;padding:12px 18px;max-width:1120px;margin:auto}
+    .logo{font-weight:900;letter-spacing:.02em;color:var(--tx);text-decoration:none}
+    .logo b{color:var(--green)}
+    .nav nav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.92rem;font-weight:600}
+    .nav a{color:var(--dim);text-decoration:none}
+    .nav a:hover,.nav a.active{color:var(--tx)}
+    .nav .cta{background:var(--green);color:#04150b;padding:9px 16px;border-radius:999px;font-weight:800}
+    @media(max-width:680px){.nav nav a:not(.cta):not(.keep){display:none}}
+
+    .hero{padding:40px 0 22px}
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;
+      border:1px solid var(--line);background:var(--card);
+      padding:7px 13px;border-radius:999px;
+      font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(2.1rem,6.5vw,3.5rem);line-height:1.06;font-weight:900;letter-spacing:-.025em;margin:14px 0 10px}
+    h1 span{color:var(--green)}
+    .lead{color:var(--dim);font-size:1.02rem;line-height:1.6;max-width:40rem}
+
+    .grid-main{display:grid;gap:18px;margin-top:20px}
+    @media(min-width:860px){.grid-main{grid-template-columns:1fr 1.15fr;align-items:start}}
+
+    .panel{
+      border:1px solid var(--line);
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+      border-radius:22px;padding:20px;backdrop-filter:blur(14px);
+    }
+    .panel h2{font-size:1.22rem;font-weight:900;margin-bottom:6px}
+    .panel .sub{color:var(--dim);font-size:.9rem;line-height:1.5;margin-bottom:14px}
+
+    textarea,input,select{
+      width:100%;padding:12px 14px;border-radius:13px;
+      border:1px solid var(--line);background:rgba(7,20,38,.78);
+      color:var(--tx);font-family:inherit;font-size:.94rem;outline:none;
+    }
+    textarea{min-height:150px;resize:vertical;line-height:1.5}
+    textarea:focus,input:focus,select:focus{border-color:var(--green)}
+
+    .row-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 16px;border-radius:13px;font-family:inherit;font-weight:800;font-size:.92rem;
+      border:0;cursor:pointer;text-decoration:none;transition:transform .2s ease;
+    }
+    .btn:active{transform:scale(.97)}
+    .btn-main{background:var(--green);color:#04150b;box-shadow:0 10px 24px rgba(34,224,122,.25)}
+    .btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--tx)}
+    .btn-sm{padding:8px 12px;font-size:.82rem;border-radius:10px}
+
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+    .controls label{font-size:.84rem;font-weight:700;color:var(--dim)}
+    .controls select{width:auto;min-width:120px;padding:9px 12px}
+
+    .players-list{display:grid;gap:8px;max-height:360px;overflow-y:auto;padding-right:4px}
+    .p-row{
+      display:flex;align-items:center;gap:10px;justify-content:space-between;
+      border:1px solid var(--line);background:rgba(255,255,255,.04);
+      border-radius:12px;padding:9px 12px;
+    }
+    .p-name{font-weight:700;font-size:.93rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .p-tools{display:flex;align-items:center;gap:6px;flex:none}
+    .stars{display:inline-flex;gap:2px}
+    .star-btn{
+      background:transparent;border:0;cursor:pointer;font-size:1rem;padding:2px;
+      color:rgba(255,255,255,.22);line-height:1;
+    }
+    .star-btn.on{color:var(--orange)}
+    .gk-btn{
+      border:1px solid var(--line);background:transparent;color:var(--dim);
+      border-radius:8px;padding:4px 8px;font-size:.74rem;font-weight:800;cursor:pointer;
+    }
+    .gk-btn.on{background:rgba(56,189,248,.18);border-color:var(--cyan);color:var(--cyan)}
+    .del-btn{background:transparent;border:0;color:var(--dim);cursor:pointer;font-size:.95rem;padding:2px 6px}
+
+    .teams-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}
+    .team-card{
+      border:1px solid var(--line);background:rgba(7,20,38,.6);
+      border-radius:16px;padding:14px;
+    }
+    .team-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .team-head strong{font-size:1rem;font-weight:900;color:var(--green)}
+    .team-head span{font-size:.78rem;font-weight:800;color:var(--orange)}
+    .team-list{list-style:none;padding:0;display:grid;gap:6px;font-size:.9rem}
+    .team-list li{display:flex;justify-content:space-between;gap:8px;color:var(--tx)}
+    .team-list small{color:var(--dim);font-size:.78rem}
+
+    section.blk{padding:32px 0 8px}
+    .grid-2{display:grid;gap:16px}
+    @media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}}
+
+    .timer-display{
+      font-size:clamp(2.4rem,8vw,3.4rem);font-weight:900;letter-spacing:.04em;
+      text-align:center;margin:10px 0 14px;color:var(--green);
+    }
+    .score-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}
+    .score-box{
+      border:1px solid var(--line);background:rgba(255,255,255,.04);
+      border-radius:14px;padding:12px;text-align:center;
+    }
+    .score-box b{display:block;font-size:2rem;font-weight:900;margin:4px 0}
+    .score-btns{display:flex;justify-content:center;gap:8px;margin-top:6px}
+
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    .field label{font-size:.82rem;font-weight:700;color:var(--dim)}
+    .fut-panel{border-color:rgba(34,224,122,.35);background:linear-gradient(135deg,rgba(34,224,122,.12),rgba(255,255,255,.04))}
+
+    footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);font-size:.9rem}
+    footer a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px}
+    footer a:hover{color:var(--tx)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="/">DR · <b>Davirian</b> FutGamer</a>
+      <nav>
+        <a href="/" class="keep">Início</a>
+        <a href="/torneios/">Torneios</a>
+        <a href="/pelada/" class="active keep">Pelada</a>
+        <a href="/jogadores/">Ranking</a>
+        <a href="https://loja.davirian.live" target="_blank" rel="noopener">FutStore</a>
+        <a class="cta" href="https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY" target="_blank" rel="noopener">Entrar ⚡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge"><i></i> Peladas SSA &amp; Comunidade · 100% Gratuito</span>
+      <h1>Organizador &amp; Sorteador de <span>Peladas</span></h1>
+      <p class="lead">Cola a lista do WhatsApp, ajusta as estrelas da galera, sorteia times equilibrados na hora e já copia a escalação pronta pro grupo.</p>
+    </section>
+
+    <section class="grid-main">
+      <div class="panel">
+        <h2>1. Lista da Pelada</h2>
+        <p class="sub">Cole a lista direto do WhatsApp (com números, traços ou emojis — o sistema limpa sozinho).</p>
+        <textarea id="raw-list" placeholder="1. Davi&#10;2. Lucas&#10;3. Matheus&#10;4. Gabriel&#10;5. Rafael&#10;6. João..."></textarea>
+        <div class="row-actions">
+          <button type="button" class="btn btn-main" id="btn-parse">Carregar jogadores</button>
+          <button type="button" class="btn btn-ghost" id="btn-sample">Exemplo (10)</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">Limpar</button>
+        </div>
+
+        <div class="controls">
+          <label for="num-teams">Quantos times?</label>
+          <select id="num-teams">
+            <option value="2" selected>2 times</option>
+            <option value="3">3 times</option>
+            <option value="4">4 times</option>
+          </select>
+          <button type="button" class="btn btn-main btn-sm" id="btn-draw" style="margin-left:auto">Sortear times equilibrados 🎲</button>
+        </div>
+
+        <div class="players-list" id="players-list"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <h2>2. Times Sorteados</h2>
+            <p class="sub" id="draw-summary">Carregue a lista e clique em sortear para equilibrar por estrelas e goleiros.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-teams" disabled>Copiar pro WhatsApp 📋</button>
+        </div>
+        <div class="teams-grid" id="teams-grid"></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>⏱️ Cronômetro &amp; Placar da Pelada</h2>
+          <p class="sub">Use direto no celular na beira do campo ou quadra.</p>
+          <div class="timer-display" id="timer-display">10:00</div>
+          <div class="row-actions" style="justify-content:center">
+            <button type="button" class="btn btn-main btn-sm" id="btn-t-start">Iniciar</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-t-pause">Pausar</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-t-reset">Zerar</button>
+            <select id="timer-mins" style="width:auto;padding:8px 10px;font-size:.82rem">
+              <option value="7">7 min</option>
+              <option value="10" selected>10 min</option>
+              <option value="15">15 min</option>
+            </select>
+          </div>
+          <div class="score-row">
+            <div class="score-box">
+              <small style="color:var(--dim);font-weight:700">TIME A</small>
+              <b id="score-a">0</b>
+              <div class="score-btns">
+                <button type="button" class="btn btn-ghost btn-sm" data-score="a" data-delta="-1">-1</button>
+                <button type="button" class="btn btn-main btn-sm" data-score="a" data-delta="1">+1</button>
+              </div>
+            </div>
+            <strong style="color:var(--dim)">×</strong>
+            <div class="score-box">
+              <small style="color:var(--dim);font-weight:700">TIME B</small>
+              <b id="score-b">0</b>
+              <div class="score-btns">
+                <button type="button" class="btn btn-ghost btn-sm" data-score="b" data-delta="-1">-1</button>
+                <button type="button" class="btn btn-main btn-sm" data-score="b" data-delta="1">+1</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel fut-panel">
+          <h2>👕 Fardamento de Várzea / Pelada (FutStore)</h2>
+          <p class="sub">Quer fazer o uniforme ou colete do seu time/baba? Peça orçamento direto no WhatsApp da <b>FutStore Brasil</b>.</p>
+          <form id="form-fardamento">
+            <div class="field">
+              <label for="f-time">Nome do time / pelada</label>
+              <input id="f-time" type="text" required maxlength="40" placeholder="Ex.: Baba da Terça FC">
+            </div>
+            <div class="field">
+              <label for="f-qtd">Quantidade aproximada de camisas</label>
+              <input id="f-qtd" type="number" min="5" max="200" value="15" required>
+            </div>
+            <div class="field">
+              <label for="f-cor">Cor / estilo desejado</label>
+              <input id="f-cor" type="text" maxlength="50" placeholder="Ex.: Preto e verde com escudo e nome">
+            </div>
+            <button type="submit" class="btn btn-main" style="width:100%">Pedir orçamento no WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div style="margin-bottom:10px">
+      <a href="/">Início</a>
+      <a href="/torneios/">Torneios X1</a>
+      <a href="/jogadores/">Ranking &amp; XP</a>
+      <a href="https://bolanarede.davirian.live" target="_blank" rel="noopener">Bola na Rede</a>
+      <a href="https://loja.davirian.live" target="_blank" rel="noopener">FutStore</a>
+    </div>
+    © 2026 Davi Rian · Comunidade Davirian FutGamer.
+  </footer>
+
+  <script src="/pelada/pelada.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
