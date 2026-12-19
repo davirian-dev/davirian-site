@@ -3,7 +3,7 @@
 
   var DATA_URL = '/data/torneio-atual.json';
   var state = {
-    pix: '71981223348',
+    pix: '',
     whatsapp: '557196815876',
     edicao: 'Edição #1',
     jogo: 'PES 2014 / PPSSPP Online',
@@ -61,7 +61,7 @@
     return box;
   }
 
-  function renderSlots(inscritos, totalVagas) {
+  function renderSlots(inscritos, totalVagas, abertas) {
     var grid = document.getElementById('slots-grid');
     if (!grid) return;
     grid.innerHTML = '';
@@ -77,7 +77,7 @@
         info.appendChild(el('div', 'slot-meta', player.plataforma || 'Confirmado'));
       } else {
         info.appendChild(el('div', 'slot-name', 'Vaga disponível'));
-        info.appendChild(el('div', 'slot-meta', 'Garanta no Pix acima'));
+        info.appendChild(el('div', 'slot-meta', abertas ? 'Garanta no Pix acima' : 'Inscrições em breve'));
       }
       card.appendChild(info);
       grid.appendChild(card);
@@ -105,8 +105,19 @@
     setText('t-data', data.dataHora);
     setText('t-inscricao', data.inscricaoValor);
     setText('t-premio', data.premiacaoValor);
-    setText('t-divisao', (data.divisao || '') + '. Vaga confirmada após envio do comprovante.');
-    setText('t-pix', state.pix);
+    var abertas = /aberta/i.test(data.status || '') && !!state.pix;
+    setText('t-panel-title', abertas ? 'Garanta sua vaga' : 'Inscrições em breve');
+    setText('t-divisao', abertas
+      ? (data.divisao || '') + '. Vaga confirmada após envio do comprovante.'
+      : 'Estamos testando o X1 online antes de abrir. Não envie Pix ainda — as vagas abrem depois do teste.');
+    setText('vagas-sub', abertas
+      ? 'Assim que seu comprovante é confirmado no WhatsApp, seu nick entra na lista e no sorteio da chave.'
+      : 'As inscrições abrem depois do teste do X1 online. Nenhuma vaga está sendo vendida ainda.');
+    var pixBox = document.getElementById('pix-box');
+    if (pixBox) pixBox.style.display = abertas ? '' : 'none';
+    var formInscricao = document.getElementById('form-inscricao');
+    if (formInscricao) formInscricao.style.display = abertas ? '' : 'none';
+    setText('t-pix', state.pix || '—');
     setText('t-cupom', state.cupom);
 
     var futLink = document.getElementById('link-futstore');
@@ -116,7 +127,7 @@
 
     var inscritos = Array.isArray(data.inscritos) ? data.inscritos : [];
     var totalVagas = Number(data.totalVagas) || 8;
-    renderSlots(inscritos, totalVagas);
+    renderSlots(inscritos, totalVagas, abertas);
 
     if (data.chaveamento) {
       var qBox = document.getElementById('br-quartas');
@@ -225,6 +236,6 @@
     })
     .then(renderTorneio)
     .catch(function () {
-      renderSlots([], 8);
+      renderSlots([], 8, false);
     });
 })();

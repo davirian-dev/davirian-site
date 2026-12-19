@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davirian.live/torneios/">
   <meta property="og:title" content="Torneios X1 Valendo Pix · Comunidade Davirian">
-  <meta property="og:description" content="Inscrição rápida no Pix, chaveamento mata-mata ao vivo, 80% do pote pro campeão e cupom exclusivo na FutStore.">
+  <meta property="og:description" content="Inscrições em breve, chaveamento mata-mata ao vivo, 80% do pote pro campeão e cupom exclusivo na FutStore.">
   <meta property="og:image" content="https://davirian.live/assets/og_preview_1200x630.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +213,7 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <span class="badge"><i></i> <span id="t-status">Inscrições Abertas</span> · <span id="t-edicao">Edição #1</span></span>
+        <span class="badge"><i></i> <span id="t-status">Inscrições em breve</span> · <span id="t-edicao">Edição #1</span></span>
         <h1 id="t-titulo">Torneio Relâmpago <span>X1</span></h1>
         <p class="lead" id="t-subtitulo">Mata-mata em 1 noite · 80% do pote vai direto pro Pix do campeão na hora.</p>
 
@@ -226,8 +226,8 @@
       </div>
 
       <aside class="panel" id="inscricao">
-        <h2>Garanta sua vaga</h2>
-        <p class="sub" id="t-divisao">80% Campeão · 20% Organização. Vaga confirmada após envio do comprovante.</p>
+        <h2 id="t-panel-title">Inscrições em breve</h2>
+        <p class="sub" id="t-divisao">Estamos testando o X1 online antes de abrir. Não envie Pix ainda — as vagas abrem depois do teste.</p>
 
         <div class="progress-head">
           <span>Vagas preenchidas</span>
@@ -235,15 +235,15 @@
         </div>
         <div class="progress-bar"><div class="progress-fill" id="t-vagas-bar"></div></div>
 
-        <div class="pix-box">
+        <div class="pix-box" id="pix-box" style="display:none">
           <div>
             <small>Chave Pix Oficial (apenas Pix)</small>
-            <strong id="t-pix">71981223348</strong>
+            <strong id="t-pix">—</strong>
           </div>
           <button type="button" class="btn btn-copy" id="btn-copy-pix">Copiar Pix</button>
         </div>
 
-        <form id="form-inscricao">
+        <form id="form-inscricao" style="display:none">
           <div class="field">
             <label for="inp-nome">Seu nome</label>
             <input id="inp-nome" type="text" required maxlength="40" placeholder="Ex.: Davi Rian">
@@ -268,7 +268,7 @@
     <section class="blk" id="vagas">
       <p class="kicker">Lista oficial</p>
       <h2 class="sec-title">Vagas da edição</h2>
-      <p class="sec-sub">Assim que seu comprovante é confirmado no WhatsApp, seu nick entra na lista e no sorteio da chave.</p>
+      <p class="sec-sub" id="vagas-sub">As inscrições abrem depois do teste do X1 online. Nenhuma vaga está sendo vendida ainda.</p>
       <div class="slots-grid" id="slots-grid"></div>
     </section>
 
