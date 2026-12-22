@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#071426">
+  <title>Cartão FutGamer · Ficha, campeão da semana e resultado pra mandar no WhatsApp</title>
+  <meta name="description" content="Monte teu cartão FutGamer com nome, jogo ou time e o título ou placar que rolou de verdade. Baixa em PNG e manda pro grupo no WhatsApp. Grátis, sem cadastro.">
+  <link rel="canonical" href="https://davirian.live/cartao/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://davirian.live/cartao/">
+  <meta property="og:title" content="Cartão FutGamer · manda tua ficha pro grupo">
+  <meta property="og:description" content="Ficha do jogador, campeão da semana ou resultado: preenche, baixa o PNG e compartilha no WhatsApp. Grátis e sem cadastro.">
+  <meta property="og:image" content="https://davirian.live/assets/og_preview_1200x630.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --bg:#071426;--bg2:#0b1e38;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);
+      --tx:#f2f7ff;--dim:#a9bed8;--green:#22e07a;--cyan:#38bdf8;--orange:#ffb02e;
+    }
+    body{
+      font-family:Inter,system-ui,sans-serif;color:var(--tx);min-height:100vh;overflow-x:hidden;
+      background:
+        radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.24),transparent 60%),
+        radial-gradient(800px 500px at -10% 30%,rgba(34,224,122,.16),transparent 60%),
+        linear-gradient(180deg,var(--bg2),var(--bg) 40%);
+    }
+    .wrap{max-width:1120px;margin:auto;padding:0 18px}
+    header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,20,38,.78);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;gap:14px;padding:12px 18px;max-width:1120px;margin:auto}
+    .logo{font-weight:900;letter-spacing:.02em;color:var(--tx);text-decoration:none}
+    .logo b{color:var(--green)}
+    .nav nav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.92rem;font-weight:600}
+    .nav a{color:var(--dim);text-decoration:none}
+    .nav a:hover,.nav a.active{color:var(--tx)}
+    .nav .cta{background:var(--green);color:#04150b;padding:9px 16px;border-radius:999px;font-weight:800}
+    @media(max-width:680px){.nav nav a:not(.cta):not(.keep){display:none}}
+    .hero{padding:36px 0 8px}
+    .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);
+      padding:7px 13px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(2rem,6.5vw,3.3rem);line-height:1.06;font-weight:900;letter-spacing:-.025em;margin:14px 0 10px}
+    h1 span{color:var(--green)}
+    .lead{color:var(--dim);font-size:1.02rem;line-height:1.6;max-width:42rem}
+    .grid-main{display:grid;gap:18px;margin:22px 0 40px}
+    @media(min-width:880px){.grid-main{grid-template-columns:1fr 1fr;align-items:start}}
+    .panel{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+      border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
+    .panel h2{font-size:1.22rem;font-weight:900;margin-bottom:6px}
+    .panel .sub{color:var(--dim);font-size:.9rem;line-height:1.55;margin-bottom:14px}
+    .tipos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .tipo{flex:1 1 100px;padding:12px 8px;border-radius:13px;border:1px solid var(--line);background:rgba(7,20,38,.6);
+      color:var(--dim);font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;transition:all .18s ease}
+    .tipo[aria-pressed="true"]{background:rgba(34,224,122,.16);border-color:var(--green);color:var(--tx)}
+    label{display:block;font-size:.84rem;font-weight:800;color:var(--dim);margin:14px 0 6px}
+    input{width:100%;padding:13px 14px;border-radius:13px;border:1px solid var(--line);
+      background:rgba(7,20,38,.78);color:var(--tx);font-family:inherit;font-size:1rem;outline:none}
+    input:focus{border-color:var(--green)}
+    input.erro{border-color:#ff5c5c}
+    .hint{font-size:.8rem;color:var(--dim);margin-top:5px;line-height:1.45}
+    .aviso{display:none;margin-top:14px;border:1px solid rgba(255,176,46,.5);background:rgba(255,176,46,.1);
+      color:#ffe1ae;border-radius:13px;padding:11px 14px;font-size:.88rem;font-weight:700;line-height:1.5}
+    .aviso.on{display:block}
+    .preview-box{text-align:center}
+    canvas#cartao{width:100%;max-width:400px;height:auto;border-radius:18px;border:1px solid var(--line);
+      box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .row-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 150px;
+      padding:14px 16px;border-radius:13px;font-family:inherit;font-weight:800;font-size:.95rem;
+      border:0;cursor:pointer;text-decoration:none;transition:transform .15s ease}
+    .btn:active{transform:scale(.97)}
+    .btn:focus-visible,.tipo:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+    .btn-main{background:var(--green);color:#04150b;box-shadow:0 10px 24px rgba(34,224,122,.25)}
+    .btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--tx)}
+    .honesto{border:1px dashed var(--line);border-radius:14px;padding:13px 15px;color:var(--dim);
+      font-size:.87rem;line-height:1.6;margin-top:16px}
+    .honesto b{color:var(--tx)}
+    .honesto a{color:var(--green);font-weight:800;text-decoration:none}
+    footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem;line-height:1.7}
+    footer a{color:var(--green);font-weight:700;text-decoration:none}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="/">DR · <b>Davirian</b> FutGamer</a>
+      <nav>
+        <a href="/#salas">Grupos</a>
+        <a href="/torneios/">Torneios</a>
+        <a href="/pelada/">Pelada</a>
+        <a class="active keep" href="/cartao/">Cartão</a>
+        <a class="cta" href="https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY" target="_blank" rel="noopener">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge"><i></i> Cartão FutGamer · grátis</span>
+      <h1>Ganhou, jogou, <span>mostra pro grupo.</span></h1>
+      <p class="lead">Monta tua ficha, o cartão de campeão da semana ou o resultado da partida, baixa em PNG e manda no WhatsApp. Tu preenche com o que rolou de verdade — sem cadastro e sem baixar nada.</p>
+    </section>
+
+    <div class="grid-main">
+      <section class="panel" aria-labelledby="montar">
+        <h2 id="montar">1 · Monta o cartão</h2>
+        <p class="sub">Escolhe o tipo e preenche. A prévia atualiza na hora e fica salva neste aparelho pra próxima vez.</p>
+
+        <div class="tipos" role="group" aria-label="Tipo de cartão">
+          <button type="button" class="tipo" data-tipo="ficha" aria-pressed="true">🪪 Ficha do jogador</button>
+          <button type="button" class="tipo" data-tipo="campeao" aria-pressed="false">🏆 Campeão da semana</button>
+          <button type="button" class="tipo" data-tipo="resultado" aria-pressed="false">⚽ Resultado</button>
+        </div>
+
+        <label for="f-nome" id="l-nome">Teu nome ou apelido *</label>
+        <input id="f-nome" maxlength="28" autocomplete="nickname" placeholder="Ex.: Davi Rian">
+        <label for="f-jogo" id="l-jogo">Jogo ou time</label>
+        <input id="f-jogo" maxlength="34" placeholder="Ex.: EA FC · Pelada de sábado">
+        <label for="f-destaque" id="l-destaque">Posição / estilo</label>
+        <input id="f-destaque" maxlength="40" placeholder="Ex.: Meia · freestyle">
+        <label for="f-detalhe" id="l-detalhe">Detalhe (opcional)</label>
+        <input id="f-detalhe" maxlength="48" placeholder="Ex.: Salvador/BA · procura X1">
+        <p class="hint" id="hint-tipo">Ficha pra se apresentar no grupo: quem tu é, o que joga e onde te acham pra X1 ou pelada.</p>
+
+        <div class="aviso" id="aviso" role="alert"></div>
+
+        <div class="honesto">
+          <b>Sem fingimento:</b> o cartão mostra só o que tu digitar. Não é ranking oficial nem patente da comunidade — o
+          <a href="/jogadores/">Ranking &amp; XP</a> ainda está ligando com os grupos, e a
+          <a href="/torneios/">1ª Copa FutGamer</a> segue em breve, sem inscrição aberta.
+        </div>
+      </section>
+
+      <section class="panel preview-box" aria-labelledby="compartilhar">
+        <h2 id="compartilhar" style="text-align:left">2 · Compartilha</h2>
+        <p class="sub" style="text-align:left">PNG 1080×1350, tamanho bom pra WhatsApp e story.</p>
+        <canvas id="cartao" width="1080" height="1350" aria-label="Prévia do cartão FutGamer"></canvas>
+        <div class="row-actions">
+          <button type="button" class="btn btn-main" id="btn-share">Compartilhar cartão</button>
+          <button type="button" class="btn btn-ghost" id="btn-wa">Texto pro WhatsApp</button>
+          <button type="button" class="btn btn-ghost" id="btn-download">Baixar PNG</button>
+        </div>
+        <p class="hint" id="share-hint">No celular, “Compartilhar cartão” abre o WhatsApp com a imagem. Se o aparelho não suportar, baixa o PNG e manda o texto pelo botão do lado.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Comunidade FutGamer · Salvador &amp; online · <a href="/">davirian.live</a> ·
+      <a href="/pelada/">Sorteador de Peladas</a> · <a href="/torneios/">Torneios</a> ·
+      <a href="https://bolanarede.davirian.live" target="_blank" rel="noopener">Bola na Rede: Carreira</a>
+    </div>
+  </footer>
+
+  <script src="/cartao/cartao.js" defer></script>
+</body>
+</html>

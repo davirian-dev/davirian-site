@@ -245,7 +245,7 @@
     });
     card.appendChild(wrap);
     var foot = el('div', 'rc-foot');
-    foot.innerHTML = '🏆 <b>1ª Copa FutGamer</b> no Bola na Rede — quarta 23/12, 20h, R$10 valendo Pix. Inscrições até segunda 21/12 às 20h: <a href="/torneios/">davirian.live/torneios</a>';
+    foot.innerHTML = '🏆 <b>1ª Copa FutGamer</b> no Bola na Rede — em breve, sem data nem inscrição aberta ainda. Ficha e regras: <a href="/torneios/">davirian.live/torneios</a>';
     card.appendChild(foot);
     card.classList.add('on');
   }
@@ -290,7 +290,7 @@
     });
     ctx.fillStyle = '#a9bed8';
     ctx.font = '700 36px Inter, Arial, sans-serif';
-    ctx.fillText('🏆 1ª Copa FutGamer · quarta 23/12, 20h · R$10', 70, H - 130);
+    ctx.fillText('🏆 1ª Copa FutGamer · em breve', 70, H - 130);
     ctx.fillStyle = '#22e07a';
     ctx.font = '900 40px Inter, Arial, sans-serif';
     ctx.fillText('davirian.live/torneios', 70, H - 70);
@@ -312,7 +312,7 @@
     });
     lines.push('⚖️ Equilíbrio do sorteio: ' + balancePct(lastTeams) + '%');
     lines.push('🎲 Sorteado em https://davirian.live/pelada/');
-    lines.push('🏆 1ª Copa FutGamer quarta 23/12, 20h, R$10 valendo Pix — inscrições até segunda 21/12, 20h: davirian.live/torneios');
+    lines.push('🏆 1ª Copa FutGamer em breve — sem data nem inscrição aberta ainda: davirian.live/torneios');
     return lines.join('\n');
   }
 

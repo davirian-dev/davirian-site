@@ -363,7 +363,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 <h2>Projetos da casa</h2>
 <p class="sub">O que já tá no ar pra comunidade jogar e usar — e o que vem aí.</p>
 <div class="bento">
-<a class="bcard b-big" href="https://bolanarede.davirian.live" target="_blank" rel="noopener">
+<a class="bcard b-big" href="https://bolanarede.davirian.live?utm_source=futgamer&utm_medium=cross_link&utm_campaign=ecossistema_futebol_gamer" target="_blank" rel="noopener">
 <img src="https://davirian.live/assets/futebol/davi_fut_freestyle_camisa10_torcida.webp" alt="">
 <span class="tag">No ar</span><h3>⚽ Bola na Rede: Carreira</h3>
 <p>Simulador de futebol no navegador: modo jogador, modo treinador, Arena X1 contra a CPU e ranking. Joga direto, sem baixar nada.</p></a>
@@ -378,6 +378,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 <p>16 vagas · inscrição R$ 10 quando abrir · campeão até R$ 100. Data e inscrições ainda não abriram — ficha e regras na página, sem Pix por enquanto.</p></a>
 <a class="bcard b-wide" href="/pelada/"><span class="tag">Gratuito</span><h3>⚽ Sorteador de Peladas</h3>
 <p>Cole a lista do WhatsApp, sorteie times equilibrados por estrelas, use o cronômetro e peça fardamento na FutStore.</p></a>
+<a class="bcard b-wide" href="/cartao/"><span class="tag">Gratuito</span><h3>🎴 Cartão FutGamer</h3>
+<p>Ficha do jogador, campeão da semana ou resultado da partida: preenche, baixa o PNG e manda pro grupo no WhatsApp.</p></a>
 </div></section>
 
 <section class="blk" id="como"><p class="kicker">Como funciona</p>
@@ -402,10 +404,10 @@ Davi Rian · Salvador, BA — Comunidade, jogos, futebol e desenvolvimento web.
 <a href="/torneios/">Torneios X1</a>
 <a href="/pelada/">Pelada</a>
 <a href="https://t.me/+Qyl2GFwBEiEzY2Jh" target="_blank" rel="noopener">Telegram Oficial</a>
-<a href="https://bolanarede.davirian.live">Bola na Rede</a>
+<a href="https://bolanarede.davirian.live?utm_source=futgamer&utm_medium=cross_link&utm_campaign=ecossistema_futebol_gamer">Bola na Rede</a>
 <a href="https://loja.davirian.live">FutStore</a>
-<a href="https://bot.davirian.live/alugar">Rian Bot</a>
-<a href="https://tech.davirian.live">Portfólio Tech</a>
+<a href="https://bot.davirian.live/alugar?utm_source=futgamer&utm_medium=cross_link&utm_campaign=ecossistema_futebol_gamer">Rian Bot</a>
+<a href="https://tech.davirian.live?utm_source=futgamer&utm_medium=cross_link&utm_campaign=ecossistema_futebol_gamer">Portfólio Tech</a>
 <a href="https://github.com/davirian-dev">GitHub</a>
 <a href="https://www.youtube.com/@daviriangamer">YouTube Gamer</a>
 <a href="https://www.youtube.com/@davirianfut">YouTube Fut</a>
@@ -431,5 +433,10 @@ document.querySelectorAll('.deck-wrap').forEach(function(w,i){
 if(!bar||!f||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('oculta',e.isIntersecting);});},{threshold:.05}).observe(f);})();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
-</script></body>
+</script><!-- ecossistema: funil entrou -> cta_click (GTM/dataLayer existente) -->
+<script>
+window.dataLayer=window.dataLayer||[];dataLayer.push({event:'entrou',origem_site:'futgamer',mundo:'futebol_gamer'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;if(h.indexOf('utm_source=')>-1||/wa\.me|chat\.whatsapp\.com/.test(h)){dataLayer.push({event:'cta_click',origem_site:'futgamer',mundo:'futebol_gamer',cta_id:a.getAttribute('data-track')||(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60),destino:h.split('?')[0]});}},true);
+</script>
+</body>
 </html>
