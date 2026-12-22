@@ -6,16 +6,16 @@
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
   <meta name="theme-color" content="#071426">
-  <title>Torneios X1 · Comunidade Davirian FutGamer</title>
-  <meta name="description" content="Torneios relâmpago X1 valendo Pix na hora — PES, PPSSPP Online, PS2, Bola na Rede e Mobile na Comunidade Davirian.">
+  <title>1ª Copa FutGamer — Bola na Rede · Torneios Davirian</title>
+  <meta name="description" content="1ª Copa FutGamer no Bola na Rede: em breve. Formato comparativo e regras publicadas antes de abrir inscrição. Data será anunciada na comunidade.">
   <link rel="canonical" href="https://davirian.live/torneios/">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davirian.live/torneios/">
-  <meta property="og:title" content="Torneios X1 Valendo Pix · Comunidade Davirian">
-  <meta property="og:description" content="Inscrições em breve, chaveamento mata-mata ao vivo, 80% do pote pro campeão e cupom exclusivo na FutStore.">
+  <meta property="og:title" content="1ª Copa FutGamer — Bola na Rede · Em breve">
+  <meta property="og:description" content="Em breve. Inscrições ainda não abriram — regras e premiação publicadas antes de qualquer pagamento.">
   <meta property="og:image" content="https://davirian.live/assets/og_preview_1200x630.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,9 +190,22 @@
     .promo-card.fut{border-color:rgba(34,224,122,.35);background:linear-gradient(135deg,rgba(34,224,122,.12),rgba(255,255,255,.04))}
     .promo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 
+
+    .som-grid{display:grid;gap:12px}
+    @media(min-width:760px){.som-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+    .som-card{border:1px solid rgba(167,139,250,.45);background:linear-gradient(150deg,rgba(124,58,237,.18),rgba(255,255,255,.04));
+      border-radius:16px;padding:16px;min-width:0}
+    .som-card .quem{font-weight:900;font-size:1rem;overflow-wrap:anywhere}
+    .som-card .mus{color:#c4b5fd;font-weight:800;margin-top:3px;overflow-wrap:anywhere}
+    .som-card .ded{color:var(--dim);font-size:.9rem;line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+    .som-card a{color:var(--green);font-weight:800;text-decoration:none;font-size:.9rem}
+    .som-vazio{border:1px dashed var(--line);background:var(--card);border-radius:16px;padding:18px;color:var(--dim);line-height:1.6}
+    .som-playlist{margin-top:16px;color:var(--dim);font-weight:700}
+    .som-playlist a{color:var(--green);font-weight:900;text-decoration:none}
     footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 36px;color:var(--dim);font-size:.9rem}
     footer a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px}
     footer a:hover{color:var(--tx)}
+    #pede-som{scroll-margin-top:84px}
   </style>
 </head>
 <body>
@@ -212,6 +225,55 @@
   </header>
 
   <main class="wrap">
+    <section class="hero" id="copa">
+      <div>
+        <span class="badge"><i></i> Em breve · 1ª edição</span>
+        <h1>1ª Copa FutGamer <span>Bola na Rede</span></h1>
+        <p class="lead">Mata-mata em uma noite só, no celular, sem baixar nada. A data será anunciada na comunidade — por enquanto, treina grátis e fica de olho.</p>
+        <div class="meta-row">
+          <div class="pill">Jogo<b>Bola na Rede · Arena X1</b></div>
+          <div class="pill">Data &amp; Hora<b>Em breve · a anunciar</b></div>
+          <div class="pill">Vagas<b>16 (mínimo 12)</b></div>
+          <div class="pill">Inscrição<b>Em breve · R$ 10 quando abrir</b></div>
+          <div class="pill accent">Premiação<b>Campeão até R$ 100 · Vice até R$ 30</b></div>
+        </div>
+        <p class="lead" style="margin-top:18px;font-size:.95rem">Treino e amistoso são grátis no grupo. As inscrições da Copa ainda não abriram — não envie Pix ainda. A abertura será anunciada na comunidade.</p>
+        <div class="promo-actions" style="margin-top:14px">
+          <a class="btn btn-main" style="width:auto" href="https://bolanarede.davirian.live" target="_blank" rel="noopener">Treinar grátis no Bola na Rede →</a>
+          <a class="btn btn-ghost" href="https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY" target="_blank" rel="noopener">Entrar na comunidade</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <h2>Ficha da edição</h2>
+        <p class="sub">Regras publicadas antes de abrir vaga. Inscrições em breve.</p>
+        <ul class="list-clean">
+          <li><b>01</b><span><strong>Formato comparativo, honesto:</strong> a Arena X1 é contra a CPU — não é PvP. Tu e teu adversário do par jogam contra o <strong>mesmo adversário da CPU, na mesma dificuldade</strong>. Avança quem fizer o melhor placar.</span></li>
+          <li><b>02</b><span><strong>Critério do par:</strong> mais gols marcados; empate → maior saldo; persistiu → menos gols sofridos; persistiu → os dois jogam de novo contra outro adversário sorteado.</span></li>
+          <li><b>03</b><span><strong>Fases numa noite:</strong> oitavas (16) ou grupos curtos (12) → quartas → semi → final. Janela de 40 min por fase, uma tentativa por fase, print do placar final no grupo em até 5 min. Fora da janela, não vale.</span></li>
+          <li><b>04</b><span><strong>Mínimo 12 inscritos.</strong> Abaixo disso, a edição cancela e 100% do valor volta no mesmo dia.</span></li>
+          <li><b>05</b><span><strong>Edição paga só pra maiores de 18.</strong> Vaga só confirma com pagamento e nome no jogo, no PV da organização.</span></li>
+          <li><b>06</b><span><strong>Prêmio no Pix em até 1h depois da final</strong>, com print do pagamento no grupo, sem expor dados de ninguém. Em disputa, a organização pode pedir vídeo da tela; a decisão dela é final.</span></li>
+        </ul>
+        <p class="sub" style="margin:16px 0 0"><strong>Inscrições em breve.</strong> Quando abrir, a ficha de inscrição aparece aqui e o anúncio sai na comunidade. Não envie Pix antes disso.</p>
+      </aside>
+    </section>
+
+    <section class="blk" id="premiacao">
+      <p class="kicker">Premiação publicada</p>
+      <h2 class="sec-title">Quanto cada um leva</h2>
+      <p class="sec-sub">Tabela fechada antes da primeira vaga. Entre 13 e 15 inscritos, vale a tabela de 12 e a diferença entra no prêmio do campeão — valor final anunciado antes da primeira fase.</p>
+      <div class="slots-grid">
+        <div class="slot filled"><span class="slot-num">12</span><div><div class="slot-name">12 inscritos · R$ 120</div><div class="slot-meta">Campeão R$ 80 · Vice R$ 25 · Organização R$ 15</div></div></div>
+        <div class="slot filled"><span class="slot-num">16</span><div><div class="slot-name">16 inscritos · R$ 160</div><div class="slot-meta">Campeão R$ 100 · Vice R$ 30 · Organização R$ 30</div></div></div>
+      </div>
+    </section>
+
+    <section class="blk" id="pes-teste">
+      <p class="kicker">Próxima modalidade · em teste</p>
+      <h2 class="sec-title">Torneio Relâmpago X1 — PES 2014</h2>
+      <p class="sec-sub">O X1 online de PES 2014 no PPSSPP ainda está em teste de partida inteira. Anúncio segurado até o teste passar: nenhuma vaga vendida, nenhum Pix pedido. A ficha abaixo é o estado atual dessa edição.</p>
+    </section>
+
     <section class="hero">
       <div>
         <span class="badge"><i></i> <span id="t-status">Inscrições em breve</span> · <span id="t-edicao">Edição #1</span></span>
@@ -220,7 +282,7 @@
 
         <div class="meta-row">
           <div class="pill">Jogo &amp; Modo<b id="t-jogo">PES 2014 / PPSSPP Online</b></div>
-          <div class="pill">Data &amp; Hora<b id="t-data">Em breve · Sábado 20h</b></div>
+          <div class="pill">Data &amp; Hora<b id="t-data">Em breve · a anunciar</b></div>
           <div class="pill">Inscrição<b id="t-inscricao">R$ 10,00</b></div>
           <div class="pill accent">Premiação<b id="t-premio">R$ 64,00 no Pix</b></div>
         </div>
@@ -295,6 +357,15 @@
           </div>
         </div>
       </div>
+    </section>
+
+
+    <section class="blk" id="pede-som">
+      <p class="kicker">🎵 Fez 3, pede o som</p>
+      <h2 class="sec-title">Hat-trick pede música</h2>
+      <p class="sec-sub">Vale na <strong>Copa Bola na Rede</strong> e no <strong>X1 PES</strong>: marcou <strong>3 ou mais gols numa partida</strong>, ganhou o direito de pedir 1 música — 1 pedido por hat-trick. O <strong>campeão</strong> também pede a música de encerramento. Pode dedicar (zoação leve, sem humilhar o adversário); música com letra pesada a moderação pode vetar. A gente guarda nome, artista e link oficial (Spotify/YouTube) pra playlist da edição — sem tocar a música inteira.</p>
+      <div id="som-lista"><div class="som-vazio">Ainda ninguém pediu o som nesta edição. O primeiro hat-trick estreia o quadro — no telão, aqui e no Jornal FutGamer. 🎵</div></div>
+      <p class="som-playlist" id="som-playlist">🎧 Playlist da edição em breve.</p>
     </section>
 
     <section class="blk" id="como-jogar">

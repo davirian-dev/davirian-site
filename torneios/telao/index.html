@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telão · Torneio Relâmpago X1 FutGamer</title>
+<meta name="description" content="Chaveamento e placares ao vivo do Torneio Relâmpago X1 da comunidade Davirian FutGamer.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif}
+  body{min-height:100dvh;background:#071426;color:#eef4ff;overflow-x:hidden;display:flex;flex-direction:column;
+    background-image:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),
+    radial-gradient(800px 500px at -10% 110%,rgba(34,197,94,.18),transparent 60%)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 56px 2px;flex-wrap:wrap}
+  .logo{font-size:30px;font-weight:900;letter-spacing:.5px}.logo b{color:#a78bfa}
+  .logo small{display:block;font-size:15px;font-weight:600;color:#93a7c9;letter-spacing:3px}
+  .live{display:flex;align-items:center;gap:12px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.55);
+    color:#fca5a5;font-weight:800;font-size:20px;padding:12px 22px;border-radius:999px}
+  .live.breve{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.55);color:#c4b5fd}
+  .dot{width:14px;height:14px;border-radius:50%;background:#ef4444;box-shadow:0 0 18px #ef4444;flex:none}
+  .live.breve .dot{background:#a78bfa;box-shadow:0 0 18px #a78bfa}
+  h1{text-align:center;font-size:44px;font-weight:900;letter-spacing:-1px;margin-top:6px;padding:0 16px}
+  h1 span{color:#a78bfa}
+  .sub{text-align:center;color:#a9bddd;font-size:20px;margin-top:4px;padding:0 16px}
+  .sub b{color:#4ade80}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:24px;padding:14px 56px 8px;flex:1}
+  .col h2{font-size:20px;letter-spacing:4px;color:#8fa6cc;text-align:center;margin-bottom:12px}
+  .match{background:rgba(255,255,255,.045);border:1px solid rgba(167,139,250,.35);border-radius:20px;
+    padding:6px 24px;margin-bottom:8px}
+  .match.hot{border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.5),0 18px 50px rgba(0,0,0,.35)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:23px;font-weight:800;padding:4px 0}
+  .row .nick{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .sc{font-size:27px;background:rgba(255,255,255,.08);border-radius:12px;min-width:60px;text-align:center;padding:2px 0;flex:none}
+  .row.win{color:#4ade80}.row.lose{color:#7d90b5}
+  .tag{font-size:14px;font-weight:800;letter-spacing:2px;color:#a78bfa;margin-bottom:6px}
+  .tag.g{color:#4ade80}
+  .center{display:flex;flex-direction:column;gap:12px}
+  .final{background:linear-gradient(160deg,rgba(124,58,237,.30),rgba(255,255,255,.04));
+    border:1px solid rgba(167,139,250,.65);border-radius:26px;padding:16px 34px;text-align:center}
+  .final .tag{font-size:17px}
+  .final .row{font-size:33px}.final .row .sc{font-size:37px;min-width:80px}
+  .prize{display:flex;gap:18px}
+  .card{flex:1;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:20px;
+    padding:14px;text-align:center}
+  .card small{display:block;color:#8fa6cc;font-size:15px;letter-spacing:3px;font-weight:700}
+  .card b{font-size:32px;white-space:nowrap}.card b.g{color:#4ade80}.card b.p{color:#a78bfa}
+  .next{text-align:left;padding:16px 28px}
+  .next .t{font-size:23px;font-weight:800;margin-top:6px}
+  .next .d{color:#a9bddd;font-size:19px;margin-top:4px}
+  .champ{text-align:center;padding:16px}
+  .champ .nome{font-size:36px;font-weight:900;color:#facc15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .champ .d{color:#a9bddd;font-size:19px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 56px 14px;color:#8fa6cc;font-size:20px;flex-wrap:wrap}
+  .foot b{color:#eef4ff}
+  .foot .r{display:flex;align-items:center;gap:18px;text-align:right}
+  .qr{width:72px;height:72px;border-radius:14px;background:#fff;padding:6px}
+
+  .selo-som{font-size:.72em;flex:none}
+  .som-strip{margin:4px 56px 2px;background:rgba(124,58,237,.14);border:1px solid rgba(167,139,250,.5);
+    border-radius:20px;padding:10px 26px}
+  .som-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .som-title{font-size:21px;font-weight:900;letter-spacing:2px;color:#c4b5fd}
+  .som-play{font-size:18px;color:#a9bddd;font-weight:700}
+  .som-play a{color:#4ade80;font-weight:900;text-decoration:none}
+  .som-list{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+  .som-item{flex:1 1 280px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:8px 16px;min-width:0}
+  .som-item .quem{font-size:20px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .som-item .mus{font-size:19px;color:#c4b5fd;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .som-item .ded{font-size:16px;color:#a9bddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .som-vazio{font-size:20px;color:#c7d5f2;font-weight:700;margin-top:8px}
+  @media (max-width:1100px){
+    .top{padding:20px 20px 4px}.logo{font-size:22px}.live{font-size:16px;padding:9px 16px}
+    h1{font-size:36px}.sub{font-size:18px}
+    .grid{grid-template-columns:1fr;padding:20px 16px 8px;gap:8px}
+    .center{order:-1}
+    .row{font-size:21px}.row .sc{font-size:24px;min-width:52px}
+    .final .row{font-size:27px}.final .row .sc{font-size:30px;min-width:62px}
+    .card b{font-size:28px}
+    .foot{padding:8px 20px 22px;font-size:16px}
+    .som-strip{margin:4px 16px 2px;padding:14px 16px}
+    .som-title{font-size:17px}.som-vazio{font-size:17px}
+    .qr{width:84px;height:84px}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">DAVI<b>RIAN</b> FUTGAMER<small>COMUNIDADE OFICIAL · SALVADOR/BA</small></div>
+  <div class="live breve" id="badge"><span class="dot"></span><span id="badge-texto">INSCRIÇÕES EM BREVE</span></div>
+</div>
+<h1>TORNEIO RELÂMPAGO <span>X1</span></h1>
+<div class="sub" id="sub">Carregando…</div>
+
+<div class="grid">
+  <div class="col"><h2>QUARTAS DE FINAL</h2><div id="quartas"></div></div>
+  <div class="center">
+    <div class="final">
+      <div class="tag" id="final-tag">GRANDE FINAL</div>
+      <div id="final"></div>
+      <div style="color:#a9bddd;font-size:20px;margin-top:10px">Empate vai pra prorrogação e pênaltis</div>
+    </div>
+    <div class="prize">
+      <div class="card"><small>POTE</small><b class="g" id="pote">–</b></div>
+      <div class="card"><small>CAMPEÃO</small><b class="g" id="premio">–</b></div>
+      <div class="card"><small>VAGAS</small><b class="p" id="vagas">–</b></div>
+    </div>
+    <div class="card next">
+      <small style="letter-spacing:3px">PRÓXIMA EDIÇÃO</small>
+      <div class="t" id="proxima">Em breve · a anunciar · Inscrições em breve</div>
+      <div class="d">Bola na Rede X1 e Free Fire entram no rodízio semanal</div>
+    </div>
+  </div>
+  <div class="col"><h2>SEMIFINAIS</h2><div id="semis"></div>
+    <div class="match champ">
+      <div class="tag">CAMPEÃO DA EDIÇÃO</div>
+      <div class="nome" id="campeao">A DEFINIR</div>
+      <div class="d">Pix pago na hora, comprovante no grupo</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="som-strip" id="som-strip">
+  <div class="som-head">
+    <div class="som-title">🎵 PEDIU O SOM · FEZ 3, PEDE O SOM</div>
+    <div class="som-play" id="som-play">Playlist da edição em breve</div>
+  </div>
+  <div id="som-body"><div class="som-vazio">Fez 3 gols numa partida? Pede o som! O campeão também pede a música de encerramento.</div></div>
+</div>
+
+<div class="foot">
+  <div>Acompanhe em <b>davirian.live/torneios</b> · placar atualizado a cada partida</div>
+  <div class="r"><div>Entra pra comunidade<br><b>aponta a câmera</b></div>
+  <img class="qr" src="/torneios/qr-comunidade.png" alt="QR Code do grupo da comunidade FutGamer"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var ultimo='';
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;
+  if(text!==undefined&&text!==null)n.textContent=String(text);return n}
+function vencedor(m){var g1=Number(m.g1),g2=Number(m.g2);
+  if(!isFinite(g1)||!isFinite(g2)||g1===g2||m.g1==='-'||m.g2==='-')return null;
+  return g1>g2?m.p1:m.p2}
+var somJogadores={};
+function renderMatch(m,aoVivo){
+  var box=el('div','match'+(aoVivo===m.id?' hot':''));
+  var encerrado=vencedor(m)!==null;
+  var tag=el('div','tag'+(aoVivo===m.id?' g':''),
+    m.id+(aoVivo===m.id?' · JOGANDO AGORA':encerrado?' · ENCERRADO':' · A SEGUIR'));
+  box.appendChild(tag);
+  var win=vencedor(m);
+  [[m.p1,m.g1],[m.p2,m.g2]].forEach(function(par){
+    var cls='row'+(win?(par[0]===win?' win':' lose'):'');
+    var row=el('div',cls);
+    var nick=el('span','nick',par[0]||'A definir');
+    var pediu=par[0]&&somJogadores[String(par[0]).toLowerCase()];
+    var hat=Number(par[1])>=3;
+    if(pediu||hat){
+      var selo=el('span','selo-som',' 🎵');
+      selo.title='Fez 3, pediu o som';
+      nick.appendChild(selo);
+    }
+    row.appendChild(nick);
+    row.appendChild(el('span','sc',par[1]===undefined?'-':par[1]));
+    box.appendChild(row);
+  });
+  return box;
+}
+
+function renderSom(d){
+  var pedidos=(Array.isArray(d.pedidosMusica)?d.pedidosMusica.slice():[])
+    .sort(function(a,b){return String(b.criadoEm||'').localeCompare(String(a.criadoEm||''))});
+  somJogadores={};
+  pedidos.forEach(function(pd){if(pd.jogador)somJogadores[String(pd.jogador).toLowerCase()]=1});
+  var play=document.getElementById('som-play');play.innerHTML='';
+  if(d.playlistUrl&&/^https:\/\//i.test(d.playlistUrl)){
+    var a=el('a','','▶ Playlist da edição');a.href=d.playlistUrl;a.target='_blank';a.rel='noopener';
+    play.appendChild(a);
+  }else play.textContent='Playlist da edição em breve';
+  var body=document.getElementById('som-body');body.innerHTML='';
+  if(!pedidos.length){
+    body.appendChild(el('div','som-vazio',
+      'Fez 3 gols numa partida? Pede o som! O campeão também pede a música de encerramento.'));
+    return;
+  }
+  var list=el('div','som-list');
+  pedidos.slice(0,3).forEach(function(pd){
+    var item=el('div','som-item');
+    item.appendChild(el('div','quem',(pd.tipo==='campeao'?'🏆 ':'🎵 ')+pd.jogador
+      +(pd.placar?' · '+pd.placar:'')+(pd.partida?' · '+pd.partida:'')));
+    item.appendChild(el('div','mus',pd.musica+(pd.artista?' — '+pd.artista:'')));
+    if(pd.dedicatoria)item.appendChild(el('div','ded','“'+pd.dedicatoria+'”'));
+    list.appendChild(item);
+  });
+  body.appendChild(list);
+  if(pedidos.length>3)
+    body.appendChild(el('div','som-vazio','+'+(pedidos.length-3)+' pedido(s) na página do torneio e no Jornal FutGamer.'));
+}
+function render(d){
+  renderSom(d);
+  var badge=document.getElementById('badge');
+  var aoVivo=d.statusKey==='ao-vivo'||!!d.aoVivo;
+  badge.className='live'+(aoVivo?'':' breve');
+  document.getElementById('badge-texto').textContent=
+    d.statusKey==='ao-vivo'?'AO VIVO':(d.status||'').toUpperCase();
+  document.getElementById('sub').innerHTML='';
+  var sub=document.getElementById('sub');
+  sub.appendChild(document.createTextNode((d.jogo||'')+' · '+(d.edicao||'')+' · campeão leva '));
+  var b=el('b','',(d.premiacaoValor||'')+' na hora');sub.appendChild(b);
+  var c=d.chaveamento||{quartas:[],semis:[],final:{},campeao:'A definir'};
+  var q=document.getElementById('quartas');q.innerHTML='';
+  (c.quartas||[]).forEach(function(m){q.appendChild(renderMatch(m,d.aoVivo))});
+  var s=document.getElementById('semis');s.innerHTML='';
+  (c.semis||[]).forEach(function(m){s.appendChild(renderMatch(m,d.aoVivo))});
+  var f=document.getElementById('final');f.innerHTML='';
+  if(c.final){
+    var win=vencedor(c.final);
+    [[c.final.p1,c.final.g1],[c.final.p2,c.final.g2]].forEach(function(par){
+      var row=el('div','row'+(win?(par[0]===win?' win':' lose'):''));
+      var fnick=el('span','nick',par[0]||'A definir');
+      if((par[0]&&somJogadores[String(par[0]).toLowerCase()])||Number(par[1])>=3){
+        var fselo=el('span','selo-som',' 🎵');fselo.title='Fez 3, pediu o som';fnick.appendChild(fselo);
+      }
+      row.appendChild(fnick);
+      row.appendChild(el('span','sc',par[1]===undefined?'-':par[1]));
+      f.appendChild(row);
+    });
+    if(d.aoVivo==='FINAL')document.getElementById('final-tag').textContent='GRANDE FINAL · JOGANDO AGORA';
+  }
+  document.getElementById('pote').textContent=(d.poteValor||'–').replace(',00','');
+  document.getElementById('premio').textContent=(d.premiacaoValor||'–').replace(' no Pix','').replace(',00','');
+  var inscritos=Array.isArray(d.inscritos)?d.inscritos.length:0;
+  document.getElementById('vagas').textContent=inscritos+'/'+(d.totalVagas||8);
+  document.getElementById('proxima').textContent=
+    ((d.statusKey||'')==='em-breve' ? 'Em breve · a anunciar' : (d.dataHora||'Em breve · a anunciar'))+' · '+(d.status||'Inscrições em breve');
+  document.getElementById('campeao').textContent=
+    (c.campeao&&c.campeao!=='A definir')?c.campeao:'A DEFINIR';
+}
+async function buscar(){
+  try{
+    var r=await fetch('/api/torneio',{cache:'no-store'});
+    if(!r.ok)throw new Error('api');
+    return await r.json();
+  }catch(e){
+    var r2=await fetch('/data/torneio-atual.json',{cache:'no-store'});
+    return await r2.json();
+  }
+}
+async function atualizar(){
+  try{
+    var d=await buscar();
+    var chave=JSON.stringify(d);
+    if(chave!==ultimo){ultimo=chave;render(d)}
+  }catch(e){}
+}
+atualizar();
+setInterval(atualizar,4000);
+})();
+</script>
+</body>
+</html>

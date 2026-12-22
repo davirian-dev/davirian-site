@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Torneio X1 FutGamer</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif}
+  body{background:#071426;color:#eef4ff;min-height:100dvh;
+    background-image:radial-gradient(700px 400px at 90% -10%,rgba(124,58,237,.35),transparent 60%)}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+  .logo{font-size:20px;font-weight:900}.logo b{color:#a78bfa}
+  .logo small{display:block;font-size:11px;letter-spacing:3px;color:#93a7c9;font-weight:600}
+  h1{font-size:26px;margin:18px 0 4px}
+  .sub{color:#a9bddd;font-size:15px;margin-bottom:18px}
+  .card{background:rgba(255,255,255,.045);border:1px solid rgba(167,139,250,.35);
+    border-radius:20px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:13px;letter-spacing:3px;color:#8fa6cc;margin-bottom:14px}
+  label{display:block;font-size:14px;color:#a9bddd;margin:12px 0 6px;font-weight:600}
+  input,select{width:100%;min-height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.35);color:#eef4ff;font-size:18px;padding:0 16px;outline:none}
+  input:focus,select:focus{border-color:#a78bfa}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;
+    border-radius:16px;background:#7c3aed;color:#fff;font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+  .btn:active{transform:scale(.99)}
+  .btn.green{background:#16a34a}.btn.ghost{background:rgba(255,255,255,.08);color:#eef4ff}
+  .btn.danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.5)}
+  .btn:disabled{opacity:.45}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .status-btn{min-height:64px;border-radius:16px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.05);color:#c7d5f2;font-size:17px;font-weight:800;cursor:pointer;padding:8px}
+  .status-btn.on{background:#7c3aed;color:#fff;border-color:#a78bfa}
+  .erro{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.55);color:#fca5a5;
+    border-radius:14px;padding:14px;font-size:16px;margin-bottom:16px;display:none}
+  .ok{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5);color:#86efac;
+    border-radius:14px;padding:14px;font-size:16px;margin-bottom:16px;display:none}
+  .inscrito{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:18px;font-weight:700}
+  .inscrito button{min-width:52px;min-height:52px;border-radius:14px;border:1px solid rgba(239,68,68,.5);
+    background:rgba(239,68,68,.12);color:#fca5a5;font-size:20px;cursor:pointer}
+  .match{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-bottom:12px}
+  .match.live{border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.5)}
+  .match .tag{font-size:12px;letter-spacing:2px;color:#a78bfa;font-weight:800;margin-bottom:10px}
+  .score-row{display:grid;grid-template-columns:1fr 76px;gap:12px;align-items:center;margin-bottom:10px}
+  .score-row .nick{font-size:19px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .score-row input{text-align:center;font-size:24px;font-weight:900;min-height:60px;padding:0}
+  .match-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .match-actions .btn{margin-top:4px;min-height:56px;font-size:16px}
+  .resumo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+  .resumo .n{font-size:24px;font-weight:900}.resumo .l{font-size:11px;letter-spacing:2px;color:#8fa6cc;font-weight:700}
+
+  .elegivel{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+  .elegivel button{min-height:56px;border-radius:14px;border:1px solid rgba(74,222,128,.55);
+    background:rgba(74,222,128,.12);color:#86efac;font-size:16px;font-weight:800;cursor:pointer;padding:8px 14px;text-align:left}
+  .pedido{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-bottom:12px}
+  .pedido .quem{font-size:18px;font-weight:900}
+  .pedido .som{font-size:17px;color:#c4b5fd;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+  .pedido .det{color:#a9bddd;font-size:15px;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+  .pedido .det a{color:#86efac;font-weight:700}
+  .pedido-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pedido-acts .btn{margin-top:12px;min-height:56px;font-size:16px}
+  textarea{width:100%;min-height:64px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.35);color:#eef4ff;font-size:17px;padding:14px 16px;outline:none;resize:vertical}
+  textarea:focus{border-color:#a78bfa}
+  .hidden{display:none!important}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .links a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;
+    background:rgba(255,255,255,.08);color:#eef4ff;text-decoration:none;font-weight:800;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">DAVI<b>RIAN</b> FUTGAMER<small>ADMIN · TORNEIO X1</small></div>
+
+  <div id="view-loading">
+    <h1>Carregando…</h1>
+  </div>
+
+  <div id="view-setup" class="hidden">
+    <h1>Primeiro acesso</h1>
+    <p class="sub">Usa o código de instalação que está no arquivo da tua Área de Trabalho e cria tua senha do painel. O código só funciona uma vez — depois apaga o arquivo.</p>
+    <div class="erro" id="setup-erro"></div>
+    <div class="card">
+      <label for="setup-code">Código de instalação</label>
+      <input id="setup-code" autocomplete="one-time-code" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX">
+      <label for="setup-pass">Criar senha (mín. 8 caracteres)</label>
+      <input id="setup-pass" type="password" autocomplete="new-password">
+      <label for="setup-pass2">Repetir a senha</label>
+      <input id="setup-pass2" type="password" autocomplete="new-password">
+      <button class="btn green" id="btn-setup">Criar senha e entrar</button>
+    </div>
+  </div>
+
+  <div id="view-login" class="hidden">
+    <h1>Entrar</h1>
+    <p class="sub">Painel do torneio. Só tu tens a senha.</p>
+    <div class="erro" id="login-erro"></div>
+    <div class="card">
+      <label for="login-pass">Senha</label>
+      <input id="login-pass" type="password" autocomplete="current-password">
+      <button class="btn" id="btn-login">Entrar</button>
+    </div>
+  </div>
+
+  <div id="view-admin" class="hidden">
+    <h1 id="adm-titulo">Torneio</h1>
+    <p class="sub" id="adm-sub"></p>
+    <div class="erro" id="adm-erro"></div>
+    <div class="ok" id="adm-ok"></div>
+
+    <div class="card">
+      <div class="resumo">
+        <div><div class="n" id="r-inscritos">0/8</div><div class="l">INSCRITOS</div></div>
+        <div><div class="n" id="r-pote">R$ 0</div><div class="l">POTE</div></div>
+        <div><div class="n" id="r-premio" style="color:#4ade80">R$ 0</div><div class="l">CAMPEÃO 80%</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>STATUS</h2>
+      <div class="status-grid" id="status-grid">
+        <button class="status-btn" data-status="em-breve">Inscrições em breve</button>
+        <button class="status-btn" data-status="abertas">Inscrições abertas</button>
+        <button class="status-btn" data-status="ao-vivo">Ao vivo</button>
+        <button class="status-btn" data-status="encerrado">Encerrado</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>CONFIGURAÇÃO</h2>
+      <label for="cfg-edicao">Edição</label>
+      <input id="cfg-edicao">
+      <label for="cfg-data">Data e hora (texto que aparece)</label>
+      <input id="cfg-data">
+      <div class="grid2">
+        <div><label for="cfg-vagas">Vagas</label><input id="cfg-vagas" type="number" min="2" max="64" inputmode="numeric"></div>
+        <div><label for="cfg-valor">Inscrição (R$)</label><input id="cfg-valor" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      </div>
+      <label for="cfg-pix">Chave Pix (só aparece no site com inscrições abertas)</label>
+      <input id="cfg-pix" autocomplete="off">
+      <button class="btn" id="btn-config">Salvar configuração</button>
+    </div>
+
+    <div class="card">
+      <h2>INSCRITOS</h2>
+      <div id="lista-inscritos"></div>
+      <label for="novo-nick">Nick do jogador (Pix confirmado)</label>
+      <input id="novo-nick" autocomplete="off" placeholder="Ex.: RAFA_GOL">
+      <button class="btn green" id="btn-add">Adicionar inscrito</button>
+      <button class="btn" id="btn-draw">Sortear chave (embaralha)</button>
+    </div>
+
+    <div class="card">
+      <h2>PLACARES</h2>
+      <div id="lista-partidas"></div>
+    </div>
+
+
+    <div class="card" id="card-som">
+      <h2>🎵 PEDIU O SOM — FEZ 3, PEDE O SOM</h2>
+      <p class="sub" style="margin-bottom:12px">Fez 3+ gols numa partida, pede 1 música. Campeão pede a de encerramento. Letra pesada a moderação veta.</p>
+      <label>Quem já pode pedir (placar 3+ na chave — toca pra preencher)</label>
+      <div class="elegivel" id="som-elegiveis"></div>
+      <div class="grid2">
+        <div><label for="som-jogador">Jogador</label><input id="som-jogador" autocomplete="off" maxlength="40" placeholder="Ex.: RAFA_GOL"></div>
+        <div><label for="som-tipo">Tipo</label>
+          <select id="som-tipo">
+            <option value="hat-trick">Hat-trick (3+ gols)</option>
+            <option value="campeao">Campeão (encerramento)</option>
+          </select></div>
+      </div>
+      <div class="grid2">
+        <div><label for="som-partida">Partida / fase</label><input id="som-partida" autocomplete="off" maxlength="40" placeholder="Ex.: Quartas QF1"></div>
+        <div><label for="som-placar">Placar</label><input id="som-placar" autocomplete="off" maxlength="20" placeholder="Ex.: 3 x 1"></div>
+      </div>
+      <label for="som-musica">Música</label>
+      <input id="som-musica" autocomplete="off" maxlength="80" placeholder="Nome da música">
+      <label for="som-artista">Artista</label>
+      <input id="som-artista" autocomplete="off" maxlength="60" placeholder="Quem canta">
+      <label for="som-dedicatoria">Dedicatória (opcional, zoação leve)</label>
+      <textarea id="som-dedicatoria" maxlength="140" placeholder="Ex.: pro meu adversário que tomou 3"></textarea>
+      <label for="som-link">Link oficial (Spotify/YouTube, https)</label>
+      <input id="som-link" autocomplete="off" inputmode="url" maxlength="300" placeholder="https://open.spotify.com/...">
+      <button class="btn green" id="btn-som-salvar">Lançar pedido no telão</button>
+      <button class="btn ghost hidden" id="btn-som-cancelar">Cancelar edição</button>
+      <label style="margin-top:22px">Pedidos da edição</label>
+      <div id="lista-pedidos"></div>
+      <label for="som-playlist">Link da playlist da edição (Spotify/YouTube)</label>
+      <input id="som-playlist" autocomplete="off" inputmode="url" maxlength="300" placeholder="Vazio = “playlist em breve” no site">
+      <button class="btn" id="btn-playlist">Salvar playlist</button>
+    </div>
+
+    <div class="card">
+      <h2>VER</h2>
+      <div class="links">
+        <a href="/torneios/telao/" target="_blank" rel="noopener">Telão</a>
+        <a href="/torneios/" target="_blank" rel="noopener">Página pública</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>EDIÇÃO</h2>
+      <button class="btn danger" id="btn-reset">Resetar edição (em breve, 0 inscritos, sem pedidos de música)</button>
+      <button class="btn ghost" id="btn-logout">Sair</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var state=null;
+function $(id){return document.getElementById(id)}
+function show(view){['loading','setup','login','admin'].forEach(function(v){$('view-'+v).classList.toggle('hidden',v!==view)})}
+function erro(id,msg){var e=$(id);e.textContent=msg||'';e.style.display=msg?'block':'none'}
+function ok(msg){var e=$('adm-ok');e.textContent=msg||'';e.style.display=msg?'block':'none';
+  if(msg)setTimeout(function(){e.style.display='none'},2600)}
+async function api(method,url,body){
+  var r=await fetch(url,{method:method,headers:{'Content-Type':'application/json'},
+    body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  var j=null;try{j=await r.json()}catch(e){}
+  return {status:r.status,json:j};
+}
+async function acao(type,payload){
+  erro('adm-erro','');
+  var r=await api('POST','/api/torneio-admin',{op:'action',type:type,payload:payload||{}});
+  if(r.status===401){show('login');return false}
+  if(r.status!==200){erro('adm-erro',(r.json&&r.json.erro)||'Não deu. Tenta de novo.');return false}
+  state=r.json.state;render();return true;
+}
+function render(){
+  if(!state)return;
+  $('adm-titulo').textContent=state.titulo+' · '+state.edicao;
+  $('adm-sub').textContent=state.jogo+' — '+state.status;
+  $('r-inscritos').textContent=state.inscritos.length+'/'+state.totalVagas;
+  $('r-pote').textContent=state.poteValor;
+  $('r-premio').textContent=state.premiacaoValor.replace(' no Pix','');
+  document.querySelectorAll('.status-btn').forEach(function(b){
+    b.classList.toggle('on',b.dataset.status===state.statusKey)});
+  $('cfg-edicao').value=state.edicao||'';
+  $('cfg-data').value=state.dataHora||'';
+  $('cfg-vagas').value=state.totalVagas;
+  $('cfg-valor').value=state.inscricaoValorNum;
+  $('cfg-pix').value=state.chavePix||'';
+  var lista=$('lista-inscritos');lista.innerHTML='';
+  if(!state.inscritos.length){
+    var p=document.createElement('p');p.className='sub';p.textContent='Ninguém inscrito ainda.';
+    lista.appendChild(p);
+  }
+  state.inscritos.forEach(function(ins,i){
+    var row=document.createElement('div');row.className='inscrito';
+    var nome=document.createElement('span');nome.textContent=(i+1)+'. '+ins.nick;
+    var del=document.createElement('button');del.textContent='✕';del.setAttribute('aria-label','Remover '+ins.nick);
+    del.onclick=async function(){if(confirm('Remover '+ins.nick+'?')){await acao('removeInscrito',{nick:ins.nick});ok('Removido.')}};
+    row.appendChild(nome);row.appendChild(del);lista.appendChild(row);
+  });
+  var c=state.chaveamento;
+  var partidas=[].concat(c.quartas,c.semis,[c.final]);
+  var box=$('lista-partidas');box.innerHTML='';
+  partidas.forEach(function(m){
+    var div=document.createElement('div');
+    div.className='match'+(state.aoVivo===m.id?' live':'');
+    var tag=document.createElement('div');tag.className='tag';
+    tag.textContent=m.id+(state.aoVivo===m.id?' · JOGANDO AGORA':'');
+    div.appendChild(tag);
+    [['p1','g1'],['p2','g2']].forEach(function(par){
+      var row=document.createElement('div');row.className='score-row';
+      var nick=document.createElement('span');nick.className='nick';nick.textContent=m[par[0]];
+      var inp=document.createElement('input');inp.type='number';inp.min='0';inp.max='99';
+      inp.inputMode='numeric';inp.id='score-'+m.id+'-'+par[1];
+      inp.value=(m[par[1]]==='-'?'':m[par[1]]);
+      row.appendChild(nick);row.appendChild(inp);div.appendChild(row);
+    });
+    var acts=document.createElement('div');acts.className='match-actions';
+    var save=document.createElement('button');save.className='btn green';save.textContent='Salvar placar';
+    save.onclick=async function(){
+      var g1=$('score-'+m.id+'-g1').value,g2=$('score-'+m.id+'-g2').value;
+      if(await acao('setScore',{matchId:m.id,g1:g1,g2:g2}))ok('Placar salvo. Telão atualizado.');
+    };
+    var live=document.createElement('button');live.className='btn ghost';
+    live.textContent=state.aoVivo===m.id?'Tirar do ao vivo':'Marcar ao vivo';
+    live.onclick=async function(){await acao('setLive',{matchId:state.aoVivo===m.id?null:m.id})};
+    acts.appendChild(save);acts.appendChild(live);div.appendChild(acts);
+    box.appendChild(div);
+  });
+  if(c.campeao&&c.campeao!=='A definir'){
+    var camp=document.createElement('p');camp.className='sub';
+    camp.innerHTML='Campeão: <b style="color:#facc15"></b>';
+    camp.querySelector('b').textContent=c.campeao;
+    box.appendChild(camp);
+  }
+
+  renderSom(partidas);
+}
+var somEditandoId=null;
+function somLimparForm(){
+  somEditandoId=null;
+  ['som-jogador','som-partida','som-placar','som-musica','som-artista','som-dedicatoria','som-link']
+    .forEach(function(id){$(id).value=''});
+  $('som-tipo').value='hat-trick';
+  $('btn-som-salvar').textContent='Lançar pedido no telão';
+  $('btn-som-cancelar').classList.add('hidden');
+}
+function renderSom(partidas){
+  var box=$('som-elegiveis');box.innerHTML='';
+  var elegiveis=[];
+  partidas.forEach(function(m){
+    [[m.p1,m.g1,m.g2],[m.p2,m.g2,m.g1]].forEach(function(t){
+      var g=Number(t[1]);
+      if(t[0]&&isFinite(g)&&g>=3&&!/^(Vaga|Vencedor)/.test(t[0]))
+        elegiveis.push({jogador:t[0],partida:m.id,placar:t[1]+' x '+t[2],tipo:'hat-trick',rotulo:'🎵 '+t[0]+' fez '+t[1]+' ('+m.id+' '+t[1]+'x'+t[2]+')'});
+    });
+  });
+  var camp=state.chaveamento&&state.chaveamento.campeao;
+  if(camp&&camp!=='A definir')
+    elegiveis.push({jogador:camp,partida:'Final',placar:'',tipo:'campeao',rotulo:'🏆 '+camp+' campeão — pede o encerramento'});
+  if(!elegiveis.length){
+    var p=document.createElement('p');p.className='sub';p.style.margin='0';
+    p.textContent='Ninguém fez 3 ainda nesta chave. Quando sair placar 3+, o selo aparece aqui.';
+    box.appendChild(p);
+  }
+  elegiveis.forEach(function(e){
+    var b=document.createElement('button');b.type='button';b.textContent=e.rotulo;
+    b.onclick=function(){
+      somLimparForm();
+      $('som-jogador').value=e.jogador;$('som-partida').value=e.partida;
+      $('som-placar').value=e.placar;$('som-tipo').value=e.tipo;
+      $('som-musica').focus();
+      $('card-som').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    box.appendChild(b);
+  });
+  var lista=$('lista-pedidos');lista.innerHTML='';
+  var pedidos=(Array.isArray(state.pedidosMusica)?state.pedidosMusica.slice():[])
+    .sort(function(a,b){return String(b.criadoEm||'').localeCompare(String(a.criadoEm||''))});
+  if(!pedidos.length){
+    var v=document.createElement('p');v.className='sub';v.textContent='Nenhum pedido ainda.';
+    lista.appendChild(v);
+  }
+  pedidos.forEach(function(pd){
+    var div=document.createElement('div');div.className='pedido';
+    var quem=document.createElement('div');quem.className='quem';
+    quem.textContent=(pd.tipo==='campeao'?'🏆 ':'🎵 ')+pd.jogador+(pd.placar?' · '+pd.placar:'')+(pd.partida?' · '+pd.partida:'');
+    var som=document.createElement('div');som.className='som';
+    som.textContent=pd.musica+(pd.artista?' — '+pd.artista:'');
+    div.appendChild(quem);div.appendChild(som);
+    if(pd.dedicatoria||pd.link){
+      var det=document.createElement('div');det.className='det';
+      if(pd.dedicatoria)det.appendChild(document.createTextNode('“'+pd.dedicatoria+'” '));
+      if(pd.link&&/^https:\/\//i.test(pd.link)){
+        var a=document.createElement('a');a.href=pd.link;a.target='_blank';a.rel='noopener';
+        a.textContent='Ouvir no link oficial ↗';det.appendChild(a);
+      }
+      div.appendChild(det);
+    }
+    var acts=document.createElement('div');acts.className='pedido-acts';
+    var ed=document.createElement('button');ed.className='btn ghost';ed.textContent='Editar';
+    ed.onclick=function(){
+      somEditandoId=pd.id;
+      $('som-jogador').value=pd.jogador||'';$('som-partida').value=pd.partida||'';
+      $('som-placar').value=pd.placar||'';$('som-musica').value=pd.musica||'';
+      $('som-artista').value=pd.artista||'';$('som-dedicatoria').value=pd.dedicatoria||'';
+      $('som-link').value=pd.link||'';$('som-tipo').value=pd.tipo==='campeao'?'campeao':'hat-trick';
+      $('btn-som-salvar').textContent='Salvar edição do pedido';
+      $('btn-som-cancelar').classList.remove('hidden');
+      $('card-som').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    var rm=document.createElement('button');rm.className='btn danger';rm.textContent='Remover';
+    rm.onclick=async function(){
+      if(!confirm('Remover o pedido de '+pd.jogador+'?'))return;
+      if(await acao('removePedidoMusica',{id:pd.id})){somLimparForm();ok('Pedido removido.')}
+    };
+    acts.appendChild(ed);acts.appendChild(rm);div.appendChild(acts);
+    lista.appendChild(div);
+  });
+  var pl=$('som-playlist');
+  if(document.activeElement!==pl)pl.value=state.playlistUrl||'';
+}
+async function carregar(){
+  var st=await api('GET','/api/torneio-admin?op=status');
+  if(st.status!==200){show('login');erro('login-erro','Painel indisponível no momento.');return}
+  if(!st.json.configured){show('setup');return}
+  var r=await api('GET','/api/torneio-admin?op=state');
+  if(r.status===200){state=r.json;show('admin');render()}
+  else show('login');
+}
+$('btn-setup').onclick=async function(){
+  erro('setup-erro','');
+  var pass=$('setup-pass').value;
+  if(pass!==$('setup-pass2').value){erro('setup-erro','As senhas não batem.');return}
+  var r=await api('POST','/api/torneio-admin',{op:'setup',code:$('setup-code').value,password:pass});
+  if(r.status!==200){erro('setup-erro',(r.json&&r.json.erro)||'Não deu. Confere o código.');return}
+  carregar();
+};
+$('btn-login').onclick=async function(){
+  erro('login-erro','');
+  var r=await api('POST','/api/torneio-admin',{op:'login',password:$('login-pass').value});
+  if(r.status!==200){erro('login-erro',(r.json&&r.json.erro)||'Não deu.');return}
+  $('login-pass').value='';carregar();
+};
+$('login-pass').addEventListener('keydown',function(e){if(e.key==='Enter')$('btn-login').click()});
+document.querySelectorAll('.status-btn').forEach(function(b){
+  b.onclick=async function(){
+    if(b.dataset.status==='abertas'&&!$('cfg-pix').value.trim()&&!(state&&state.chavePix)){
+      if(!confirm('Sem chave Pix salva, o site não mostra Pix nem formulário. Abrir mesmo assim?'))return;
+    }
+    if(await acao('setStatus',{statusKey:b.dataset.status}))ok('Status atualizado no site e no telão.');
+  };
+});
+$('btn-config').onclick=async function(){
+  var okCfg=await acao('setConfig',{
+    edicao:$('cfg-edicao').value,dataHora:$('cfg-data').value,
+    totalVagas:Number($('cfg-vagas').value),inscricaoValorNum:Number($('cfg-valor').value),
+    chavePix:$('cfg-pix').value.trim()});
+  if(okCfg)ok('Configuração salva.');
+};
+$('btn-add').onclick=async function(){
+  var nick=$('novo-nick').value.trim();if(!nick)return;
+  if(await acao('addInscrito',{nick:nick})){$('novo-nick').value='';ok(nick+' dentro.')}
+};
+$('novo-nick').addEventListener('keydown',function(e){if(e.key==='Enter')$('btn-add').click()});
+$('btn-draw').onclick=async function(){
+  if(!confirm('Sortear a chave com os inscritos atuais? Isso apaga placares.'))return;
+  if(await acao('draw',{}))ok('Chave sorteada.');
+};
+
+$('btn-som-salvar').onclick=async function(){
+  var payload={
+    jogador:$('som-jogador').value.trim(),partida:$('som-partida').value.trim(),
+    placar:$('som-placar').value.trim(),musica:$('som-musica').value.trim(),
+    artista:$('som-artista').value.trim(),dedicatoria:$('som-dedicatoria').value.trim(),
+    link:$('som-link').value.trim(),tipo:$('som-tipo').value};
+  if(!payload.jogador||!payload.musica){erro('adm-erro','Preenche jogador e música.');return}
+  var feito=somEditandoId
+    ? await acao('updatePedidoMusica',Object.assign({id:somEditandoId},payload))
+    : await acao('addPedidoMusica',payload);
+  if(feito){somLimparForm();ok('Pedido no telão, na página e no Jornal.')}
+};
+$('btn-som-cancelar').onclick=function(){somLimparForm()};
+$('btn-playlist').onclick=async function(){
+  if(await acao('setPlaylist',{playlistUrl:$('som-playlist').value.trim()}))ok('Playlist salva.');
+};
+$('btn-reset').onclick=async function(){
+  if(!confirm('Resetar a edição? Volta pra inscrições em breve, 0 inscritos, sem Pix, sem campeão e sem pedidos de música/playlist.'))return;
+  if(await acao('reset',{}))ok('Edição resetada.');
+};
+$('btn-logout').onclick=async function(){
+  await api('POST','/api/torneio-admin',{op:'logout'});show('login');
+};
+carregar();
+})();
+</script>
+</body>
+</html>

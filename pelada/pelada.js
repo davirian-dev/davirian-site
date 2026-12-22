@@ -2,7 +2,7 @@
   'use strict';
 
   var STORAGE_KEY = 'davirian_pelada_players_v1';
-  var WHATSAPP_FUTSTORE = '557196815876';
+  var WHATSAPP_FUTSTORE = '5571996815876';
   var TEAM_NAMES = ['Time Verde 🟢', 'Time Azul 🔵', 'Time Laranja 🟠', 'Time Branco ⚪'];
 
   var players = [];
@@ -199,10 +199,105 @@
       grid.appendChild(card);
     });
 
+    var pct = balancePct(teams);
     if (summary) {
-      summary.textContent = players.length + ' jogadores divididos em ' + teams.length + ' times equilibrados.';
+      summary.textContent = players.length + ' jogadores divididos em ' + teams.length + ' times · equilíbrio de ' + pct + '% pelas estrelas.';
     }
     if (copyBtn) copyBtn.disabled = false;
+    var pill = document.getElementById('balance-pill');
+    if (pill) {
+      pill.textContent = '⚖️ Equilíbrio do sorteio: ' + pct + '%' + (pct >= 95 ? ' — jogo parelho, sem desculpa' : pct >= 85 ? ' — bem equilibrado' : ' — ajusta as estrelas e sorteia de novo');
+      pill.classList.add('on');
+    }
+    var shareRow = document.getElementById('share-row');
+    if (shareRow) shareRow.hidden = false;
+    renderRodadaCard(teams, pct);
+  }
+
+  function balancePct(teams) {
+    var avgs = teams.filter(function (t) { return t.members.length; })
+      .map(function (t) { return t.totalStars / t.members.length; });
+    if (avgs.length < 2) return 100;
+    var max = Math.max.apply(null, avgs);
+    var min = Math.min.apply(null, avgs);
+    var mean = avgs.reduce(function (a, b) { return a + b; }, 0) / avgs.length;
+    if (!mean) return 100;
+    var pct = Math.round(100 - ((max - min) / mean) * 100);
+    return Math.max(0, Math.min(100, pct));
+  }
+
+  function renderRodadaCard(teams, pct) {
+    var card = document.getElementById('rodada-card');
+    if (!card) return;
+    card.innerHTML = '';
+    card.appendChild(el('div', 'rc-kicker', 'FutGamer · davirian.live/pelada'));
+    card.appendChild(el('h3', '', '⚽ Times da rodada'));
+    card.appendChild(el('p', 'rc-sub', 'Equilíbrio do sorteio: ' + pct + '% · sorteado por estrelas, sem panelinha'));
+    var wrap = el('div', 'rc-teams');
+    teams.forEach(function (team) {
+      var box = el('div', 'rc-team');
+      var avg = team.members.length ? (team.totalStars / team.members.length).toFixed(1) : '0.0';
+      box.appendChild(el('strong', '', team.name + ' · ★ ' + avg));
+      team.members.forEach(function (m) {
+        box.appendChild(el('span', '', (m.gk ? '🧤 ' : '• ') + m.name));
+      });
+      wrap.appendChild(box);
+    });
+    card.appendChild(wrap);
+    var foot = el('div', 'rc-foot');
+    foot.innerHTML = '🏆 <b>1ª Copa FutGamer</b> no Bola na Rede — quarta 23/12, 20h, R$10 valendo Pix. Inscrições até segunda 21/12 às 20h: <a href="/torneios/">davirian.live/torneios</a>';
+    card.appendChild(foot);
+    card.classList.add('on');
+  }
+
+  function downloadCard() {
+    if (!lastTeams.length) return;
+    var pct = balancePct(lastTeams);
+    var W = 1080, H = 370 + Math.ceil(lastTeams.length / 2) * 430 + 230;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#0d2b1a'); grad.addColorStop(0.55, '#0b1e38'); grad.addColorStop(1, '#071426');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#22e07a';
+    ctx.font = '900 34px Inter, Arial, sans-serif';
+    ctx.fillText('FUTGAMER · DAVIRIAN.LIVE/PELADA', 70, 110);
+    ctx.fillStyle = '#f2f7ff';
+    ctx.font = '900 84px Inter, Arial, sans-serif';
+    ctx.fillText('Times da rodada', 70, 215);
+    ctx.fillStyle = '#a9bed8';
+    ctx.font = '600 40px Inter, Arial, sans-serif';
+    ctx.fillText('Equilíbrio do sorteio: ' + pct + '%', 70, 285);
+    var colW = (W - 140 - 40) / Math.min(lastTeams.length, 2);
+    lastTeams.forEach(function (team, i) {
+      var x = 70 + (i % 2) * (colW + 40);
+      var y = 370 + Math.floor(i / 2) * 430;
+      ctx.strokeStyle = 'rgba(255,255,255,.18)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, colW, 390, 28); else ctx.rect(x, y, colW, 390);
+      ctx.stroke();
+      var avg = team.members.length ? (team.totalStars / team.members.length).toFixed(1) : '0.0';
+      ctx.fillStyle = '#22e07a';
+      ctx.font = '900 42px Inter, Arial, sans-serif';
+      ctx.fillText(team.name.replace(/\s*[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\s*/gu, ' ').trim() + ' ★' + avg, x + 36, y + 72, colW - 60);
+      ctx.fillStyle = '#f2f7ff';
+      ctx.font = '600 40px Inter, Arial, sans-serif';
+      team.members.slice(0, 7).forEach(function (m, j) {
+        ctx.fillText((m.gk ? '🧤 ' : '• ') + m.name, x + 36, y + 140 + j * 52, colW - 60);
+      });
+    });
+    ctx.fillStyle = '#a9bed8';
+    ctx.font = '700 36px Inter, Arial, sans-serif';
+    ctx.fillText('🏆 1ª Copa FutGamer · quarta 23/12, 20h · R$10', 70, H - 130);
+    ctx.fillStyle = '#22e07a';
+    ctx.font = '900 40px Inter, Arial, sans-serif';
+    ctx.fillText('davirian.live/torneios', 70, H - 70);
+    var a = document.createElement('a');
+    a.download = 'times-da-rodada-futgamer.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
   }
 
   function buildWhatsAppText() {
@@ -215,7 +310,9 @@
       });
       lines.push('');
     });
+    lines.push('⚖️ Equilíbrio do sorteio: ' + balancePct(lastTeams) + '%');
     lines.push('🎲 Sorteado em https://davirian.live/pelada/');
+    lines.push('🏆 1ª Copa FutGamer quarta 23/12, 20h, R$10 valendo Pix — inscrições até segunda 21/12, 20h: davirian.live/torneios');
     return lines.join('\n');
   }
 
@@ -269,6 +366,14 @@
         if (grid) grid.innerHTML = '';
         var copyBtn = document.getElementById('btn-copy-teams');
         if (copyBtn) copyBtn.disabled = true;
+        var pill = document.getElementById('balance-pill');
+        if (pill) pill.classList.remove('on');
+        var shareRow = document.getElementById('share-row');
+        if (shareRow) shareRow.hidden = true;
+        var card = document.getElementById('rodada-card');
+        if (card) { card.classList.remove('on'); card.innerHTML = ''; }
+        var summary = document.getElementById('draw-summary');
+        if (summary) summary.textContent = 'Carregue a lista e clique em sortear para equilibrar por estrelas e goleiros.';
       });
     }
 
@@ -291,6 +396,16 @@
         }
       });
     }
+
+    var btnShare = document.getElementById('btn-share-wa');
+    if (btnShare) {
+      btnShare.addEventListener('click', function () {
+        if (!lastTeams.length) return;
+        window.open('https://wa.me/?text=' + encodeURIComponent(buildWhatsAppText()), '_blank', 'noopener');
+      });
+    }
+    var btnCard = document.getElementById('btn-card');
+    if (btnCard) btnCard.addEventListener('click', downloadCard);
 
     var minsSelect = document.getElementById('timer-mins');
     var btnStart = document.getElementById('btn-t-start');

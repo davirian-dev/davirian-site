@@ -6,16 +6,16 @@
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
   <meta name="theme-color" content="#071426">
-  <title>Sorteador de Peladas &amp; Fardamento · Davirian FutGamer</title>
-  <meta name="description" content="Cole a lista do WhatsApp, sorteie times equilibrados por estrelas, controle o cronômetro da pelada e peça orçamento de fardamento na FutStore Brasil.">
+  <title>Time torto nunca mais · Sorteador de Pelada FutGamer</title>
+  <meta name="description" content="Lista bagunçada, time torto e discussão no grupo? Cola a lista do WhatsApp e sorteia times equilibrados por estrelas em 10 segundos. Grátis, sem cadastro e sem baixar nada.">
   <link rel="canonical" href="https://davirian.live/pelada/">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davirian.live/pelada/">
-  <meta property="og:title" content="Sorteador de Peladas · Comunidade Davirian">
-  <meta property="og:description" content="Sorteie times equilibrados por nível, copie a escalação pro WhatsApp e faça o fardamento do seu time na FutStore.">
+  <meta property="og:title" content="Time torto nunca mais · Sorteador de Pelada FutGamer">
+  <meta property="og:description" content="Cola a lista, sorteia equilibrado e manda o card dos times pro grupo. Grátis e sem cadastro.">
   <meta property="og:image" content="https://davirian.live/assets/og_preview_1200x630.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +159,31 @@
     .field label{font-size:.82rem;font-weight:700;color:var(--dim)}
     .fut-panel{border-color:rgba(34,224,122,.35);background:linear-gradient(135deg,rgba(34,224,122,.12),rgba(255,255,255,.04))}
 
+    .hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+    .trust{color:var(--dim);font-size:.86rem;font-weight:600}
+    .balance-pill{display:none;margin:4px 0 12px;border:1px solid rgba(34,224,122,.45);background:rgba(34,224,122,.12);color:#b9ffd8;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.88rem}
+    .balance-pill.on{display:inline-block}
+    .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .share-row .btn{flex:1 1 150px}
+    .rodada-card{display:none;margin-top:16px;border:1px solid rgba(34,224,122,.4);border-radius:18px;padding:18px;background:linear-gradient(160deg,#0d2b1a,#071426 65%)}
+    .rodada-card.on{display:block}
+    .rodada-card .rc-kicker{font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+    .rodada-card h3{font-size:1.35rem;font-weight:900;margin:4px 0 2px}
+    .rodada-card .rc-sub{color:var(--dim);font-size:.86rem;margin-bottom:12px}
+    .rc-teams{display:grid;gap:10px}
+    @media(min-width:560px){.rc-teams{grid-template-columns:1fr 1fr}}
+    .rc-team{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:rgba(255,255,255,.04)}
+    .rc-team strong{display:block;color:var(--green);margin-bottom:6px;font-size:.94rem}
+    .rc-team span{display:block;font-size:.88rem;line-height:1.55}
+    .rc-foot{margin-top:13px;padding-top:11px;border-top:1px solid var(--line);color:var(--dim);font-size:.84rem;line-height:1.55}
+    .rc-foot b{color:var(--tx)}
+    .rc-foot a{color:var(--green);font-weight:800;text-decoration:none}
+    .faq{display:grid;gap:10px;margin-top:16px}
+    .faq details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
+    .faq summary{font-weight:800;cursor:pointer;font-size:.96rem}
+    .faq p{color:var(--dim);line-height:1.6;font-size:.92rem;margin-top:8px}
+    .sec-title{font-size:clamp(1.5rem,4.5vw,2rem);font-weight:900;letter-spacing:-.02em}
+    .sec-sub{color:var(--dim);line-height:1.6;margin-top:6px;max-width:42rem}
     footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);font-size:.9rem}
     footer a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px}
     footer a:hover{color:var(--tx)}
@@ -181,12 +206,16 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge"><i></i> Peladas SSA &amp; Comunidade · 100% Gratuito</span>
-      <h1>Organizador &amp; Sorteador de <span>Peladas</span></h1>
-      <p class="lead">Cola a lista do WhatsApp, ajusta as estrelas da galera, sorteia times equilibrados na hora e já copia a escalação pronta pro grupo.</p>
+      <span class="badge"><i></i> Pelada de Salvador · 100% grátis</span>
+      <h1>Pix que ninguém manda, <span>time torto</span> e lista bagunçada?</h1>
+      <p class="lead">Cola a lista do WhatsApp, marca as estrelas da galera e sorteia times equilibrados em 10 segundos — com o card pronto pra mandar no grupo e acabar a discussão.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#sorteador">Sortear meus times agora 🎲</a>
+        <span class="trust">Sem cadastro · sem baixar nada · funciona no celular</span>
+      </div>
     </section>
 
-    <section class="grid-main">
+    <section class="grid-main" id="sorteador">
       <div class="panel">
         <h2>1. Lista da Pelada</h2>
         <p class="sub">Cole a lista direto do WhatsApp (com números, traços ou emojis — o sistema limpa sozinho).</p>
@@ -218,7 +247,13 @@
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-teams" disabled>Copiar pro WhatsApp 📋</button>
         </div>
+        <div class="balance-pill" id="balance-pill" role="status"></div>
         <div class="teams-grid" id="teams-grid"></div>
+        <div class="share-row" id="share-row" hidden>
+          <button type="button" class="btn btn-main" id="btn-share-wa">Mandar no WhatsApp 💬</button>
+          <button type="button" class="btn btn-ghost" id="btn-card">Baixar card pros stories 🖼️</button>
+        </div>
+        <div class="rodada-card" id="rodada-card" aria-label="Card da rodada"></div>
       </div>
     </section>
 
@@ -278,6 +313,22 @@
             <button type="submit" class="btn btn-main" style="width:100%">Pedir orçamento no WhatsApp →</button>
           </form>
         </div>
+      </div>
+    </section>
+    <section class="blk" id="faq">
+      <h2 class="sec-title">Perguntas da galera</h2>
+      <p class="sec-sub">Direto ao ponto, sem letra miúda.</p>
+      <div class="faq">
+        <details><summary>É grátis mesmo? Precisa cadastrar?</summary>
+          <p>Grátis e sem cadastro. Cola a lista, sorteia e manda no grupo. Nenhuma conta, nenhum cartão.</p></details>
+        <details><summary>Precisa baixar aplicativo?</summary>
+          <p>Não. Funciona direto no navegador do celular, na beira do campo ou da quadra.</p></details>
+        <details><summary>Serve pra society, futsal e baba de rua?</summary>
+          <p>Serve pra qualquer pelada: 2, 3 ou 4 times, com goleiro marcado e nível por estrelas. O equilíbrio do sorteio aparece no resultado pra ninguém reclamar de time torto.</p></details>
+        <details><summary>Quem vê os nomes da minha lista?</summary>
+          <p>Só tu. A lista fica salva no teu próprio aparelho pra próxima pelada — nada é enviado pra servidor.</p></details>
+        <details><summary>E a cobrança do Pix da pelada?</summary>
+          <p>Hoje o sorteador não cobra ninguém — vaquinha automática ainda não existe aqui, então não prometemos. O que ele resolve agora é lista, time equilibrado, cronômetro e placar.</p></details>
       </div>
     </section>
   </main>

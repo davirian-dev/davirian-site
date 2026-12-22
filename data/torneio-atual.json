@@ -12,7 +12,7 @@
   "totalVagas": 8,
   "chavePix": "",
   "titularPix": "Davi Rian (apenas chave Pix)",
-  "whatsappNumero": "557196815876",
+  "whatsappNumero": "5571996815876",
   "grupoComunidade": "https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY",
   "grupoTelegram": "https://t.me/+Qyl2GFwBEiEzY2Jh",
   "cupomFutStore": "TORNEIO10",
@@ -28,10 +28,22 @@
     ]
   },
   "proximasModalidades": [
-    { "nome": "PPSSPP Online (PSP)", "detalhe": "PES, FIFA Street, Dragon Ball e clássicos no celular ou PC" },
-    { "nome": "Bola na Rede X1", "detalhe": "Duelos direto no navegador em bolanarede.davirian.live" },
-    { "nome": "PS2 / PC Netplay", "detalhe": "PES clássico e jogos de futebol via Parsec / Radmin BR" },
-    { "nome": "Mobile & Free Fire", "detalhe": "X1 rápido e salas personalizadas da comunidade" }
+    {
+      "nome": "PPSSPP Online (PSP)",
+      "detalhe": "PES, FIFA Street, Dragon Ball e clássicos no celular ou PC"
+    },
+    {
+      "nome": "Bola na Rede X1",
+      "detalhe": "Duelos direto no navegador em bolanarede.davirian.live"
+    },
+    {
+      "nome": "PS2 / PC Netplay",
+      "detalhe": "PES clássico e jogos de futebol via Parsec / Radmin BR"
+    },
+    {
+      "nome": "Mobile & Free Fire",
+      "detalhe": "X1 rápido e salas personalizadas da comunidade"
+    }
   ],
   "regras": [
     "Vaga garantida apenas após envio do Pix e comprovante no WhatsApp.",
@@ -43,16 +55,58 @@
   "inscritos": [],
   "chaveamento": {
     "quartas": [
-      { "id": "QF1", "p1": "Vaga 1", "g1": "-", "p2": "Vaga 2", "g2": "-" },
-      { "id": "QF2", "p1": "Vaga 3", "g1": "-", "p2": "Vaga 4", "g2": "-" },
-      { "id": "QF3", "p1": "Vaga 5", "g1": "-", "p2": "Vaga 6", "g2": "-" },
-      { "id": "QF4", "p1": "Vaga 7", "g1": "-", "p2": "Vaga 8", "g2": "-" }
+      {
+        "id": "QF1",
+        "p1": "Vaga 1",
+        "g1": "-",
+        "p2": "Vaga 2",
+        "g2": "-"
+      },
+      {
+        "id": "QF2",
+        "p1": "Vaga 3",
+        "g1": "-",
+        "p2": "Vaga 4",
+        "g2": "-"
+      },
+      {
+        "id": "QF3",
+        "p1": "Vaga 5",
+        "g1": "-",
+        "p2": "Vaga 6",
+        "g2": "-"
+      },
+      {
+        "id": "QF4",
+        "p1": "Vaga 7",
+        "g1": "-",
+        "p2": "Vaga 8",
+        "g2": "-"
+      }
     ],
     "semis": [
-      { "id": "SF1", "p1": "Vencedor QF1", "g1": "-", "p2": "Vencedor QF2", "g2": "-" },
-      { "id": "SF2", "p1": "Vencedor QF3", "g1": "-", "p2": "Vencedor QF4", "g2": "-" }
+      {
+        "id": "SF1",
+        "p1": "Vencedor QF1",
+        "g1": "-",
+        "p2": "Vencedor QF2",
+        "g2": "-"
+      },
+      {
+        "id": "SF2",
+        "p1": "Vencedor QF3",
+        "g1": "-",
+        "p2": "Vencedor QF4",
+        "g2": "-"
+      }
     ],
-    "final": { "id": "FINAL", "p1": "Vencedor SF1", "g1": "-", "p2": "Vencedor SF2", "g2": "-" },
+    "final": {
+      "id": "FINAL",
+      "p1": "Vencedor SF1",
+      "g1": "-",
+      "p2": "Vencedor SF2",
+      "g2": "-"
+    },
     "campeao": "A definir"
   }
 }

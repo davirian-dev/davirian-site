@@ -1,10 +1,11 @@
 (function () {
   'use strict';
 
-  var DATA_URL = '/data/torneio-atual.json';
+  var DATA_URL = '/api/torneio';
+  var FALLBACK_URL = '/data/torneio-atual.json';
   var state = {
     pix: '',
-    whatsapp: '557196815876',
+    whatsapp: '5571996815876',
     edicao: 'Edição #1',
     jogo: 'PES 2014 / PPSSPP Online',
     cupom: 'TORNEIO10'
@@ -46,14 +47,25 @@
     }
   }
 
+  var somJogadores = {};
+  function nomeComSelo(nome, gols) {
+    var span = el('span', '', nome || 'A definir');
+    if ((nome && somJogadores[String(nome).toLowerCase()]) || Number(gols) >= 3) {
+      var selo = el('span', '', ' 🎵');
+      selo.title = 'Fez 3, pediu o som';
+      span.appendChild(selo);
+    }
+    return span;
+  }
+
   function renderMatch(match) {
     var box = el('div', 'match');
     var row1 = el('div', 'match-row');
-    row1.appendChild(el('span', '', match.p1 || 'A definir'));
+    row1.appendChild(nomeComSelo(match.p1, match.g1));
     row1.appendChild(el('span', 'match-score', match.g1 !== undefined ? match.g1 : '-'));
 
     var row2 = el('div', 'match-row');
-    row2.appendChild(el('span', '', match.p2 || 'A definir'));
+    row2.appendChild(nomeComSelo(match.p2, match.g2));
     row2.appendChild(el('span', 'match-score', match.g2 !== undefined ? match.g2 : '-'));
 
     box.appendChild(row1);
@@ -91,9 +103,58 @@
     }
   }
 
+
+  function renderSom(data) {
+    var pedidos = (Array.isArray(data.pedidosMusica) ? data.pedidosMusica.slice() : [])
+      .sort(function (a, b) { return String(b.criadoEm || '').localeCompare(String(a.criadoEm || '')); });
+    somJogadores = {};
+    pedidos.forEach(function (pd) {
+      if (pd.jogador) somJogadores[String(pd.jogador).toLowerCase()] = 1;
+    });
+    var lista = document.getElementById('som-lista');
+    if (lista) {
+      lista.innerHTML = '';
+      if (!pedidos.length) {
+        lista.appendChild(el('div', 'som-vazio',
+          'Ainda ninguém pediu o som nesta edição. O primeiro hat-trick estreia o quadro — no telão, aqui e no Jornal FutGamer. 🎵'));
+      } else {
+        var grid = el('div', 'som-grid');
+        pedidos.forEach(function (pd) {
+          var card = el('div', 'som-card');
+          card.appendChild(el('div', 'quem', (pd.tipo === 'campeao' ? '🏆 ' : '🎵 ') + pd.jogador
+            + (pd.placar ? ' · ' + pd.placar : '') + (pd.partida ? ' · ' + pd.partida : '')));
+          card.appendChild(el('div', 'mus', pd.musica + (pd.artista ? ' — ' + pd.artista : '')));
+          if (pd.dedicatoria) card.appendChild(el('div', 'ded', '“' + pd.dedicatoria + '”'));
+          if (pd.link && /^https:\/\//i.test(pd.link)) {
+            var a = el('a', '', 'Ouvir no link oficial ↗');
+            a.href = pd.link; a.target = '_blank'; a.rel = 'noopener';
+            var wrap = el('div', 'ded'); wrap.appendChild(a); card.appendChild(wrap);
+          }
+          grid.appendChild(card);
+        });
+        lista.appendChild(grid);
+      }
+    }
+    var play = document.getElementById('som-playlist');
+    if (play) {
+      play.innerHTML = '';
+      if (data.playlistUrl && /^https:\/\//i.test(data.playlistUrl)) {
+        play.appendChild(document.createTextNode('🎧 '));
+        var pa = el('a', '', 'Playlist da edição — ouve os pedidos ↗');
+        pa.href = data.playlistUrl; pa.target = '_blank'; pa.rel = 'noopener';
+        play.appendChild(pa);
+      } else {
+        play.textContent = '🎧 Playlist da edição em breve.';
+      }
+    }
+  }
+
   function renderTorneio(data) {
+    renderSom(data);
     state.pix = data.chavePix || state.pix;
     state.whatsapp = data.whatsappNumero || state.whatsapp;
+      if (/^55\d{10}$/.test(state.whatsapp)) state.whatsapp = state.whatsapp.slice(0, 4) + '9' + state.whatsapp.slice(4);
+      if ((data.statusKey || '') === 'em-breve') { data.dataHora = 'Em breve · a anunciar'; data.chavePix = ''; }
     state.edicao = data.edicao || state.edicao;
     state.jogo = data.jogo || state.jogo;
     state.cupom = data.cupomFutStore || state.cupom;
@@ -106,12 +167,19 @@
     setText('t-inscricao', data.inscricaoValor);
     setText('t-premio', data.premiacaoValor);
     var abertas = /aberta/i.test(data.status || '') && !!state.pix;
-    setText('t-panel-title', abertas ? 'Garanta sua vaga' : 'Inscrições em breve');
+    var aoVivo = data.statusKey === 'ao-vivo';
+    var encerrado = data.statusKey === 'encerrado';
+    setText('t-panel-title', abertas ? 'Garanta sua vaga'
+      : aoVivo ? 'Torneio ao vivo'
+      : encerrado ? 'Edição encerrada' : 'Inscrições em breve');
     setText('t-divisao', abertas
       ? (data.divisao || '') + '. Vaga confirmada após envio do comprovante.'
+      : aoVivo ? 'A chave está rolando. Acompanha os placares aqui e no telão.'
+      : encerrado ? 'Obrigado a quem jogou. A próxima edição abre em breve.'
       : 'Estamos testando o X1 online antes de abrir. Não envie Pix ainda — as vagas abrem depois do teste.');
     setText('vagas-sub', abertas
       ? 'Assim que seu comprovante é confirmado no WhatsApp, seu nick entra na lista e no sorteio da chave.'
+      : aoVivo || encerrado ? 'Lista oficial dos jogadores desta edição.'
       : 'As inscrições abrem depois do teste do X1 online. Nenhuma vaga está sendo vendida ainda.');
     var pixBox = document.getElementById('pix-box');
     if (pixBox) pixBox.style.display = abertas ? '' : 'none';
@@ -124,8 +192,6 @@
     if (futLink && data.futStoreUrl) futLink.href = data.futStoreUrl;
     var comLink = document.getElementById('link-comunidade');
     if (comLink && data.grupoComunidade) comLink.href = data.grupoComunidade;
-    var tgLink = document.getElementById('link-telegram');
-    if (tgLink && data.grupoTelegram) tgLink.href = data.grupoTelegram;
 
     var inscritos = Array.isArray(data.inscritos) ? data.inscritos : [];
     var totalVagas = Number(data.totalVagas) || 8;
@@ -231,13 +297,22 @@
 
   initEvents();
 
-  fetch(DATA_URL, { cache: 'no-store' })
-    .then(function (res) {
+  var ultimoEstado = '';
+  function buscarEstado(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    })
-    .then(renderTorneio)
-    .catch(function () {
-      renderSlots([], 8, false);
     });
+  }
+  function atualizar() {
+    buscarEstado(DATA_URL)
+      .catch(function () { return buscarEstado(FALLBACK_URL); })
+      .then(function (data) {
+        var chave = JSON.stringify(data);
+        if (chave !== ultimoEstado) { ultimoEstado = chave; renderTorneio(data); }
+      })
+      .catch(function () { renderSlots([], 8, false); });
+  }
+  atualizar();
+  setInterval(atualizar, 15000);
 })();

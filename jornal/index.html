@@ -134,6 +134,17 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 .ed-box h4{font-weight:900;margin-bottom:10px}
 .ed-box ol,.ed-box ul{list-style:none;display:grid;gap:7px;color:var(--dim);line-height:1.5}
 .ed-box b{color:var(--tx)}
+.som-grid{display:grid;gap:12px}
+@media(min-width:760px){.som-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.som-card{border:1px solid rgba(167,139,250,.45);background:linear-gradient(150deg,rgba(124,58,237,.18),rgba(255,255,255,.04));border-radius:16px;padding:16px;min-width:0}
+.som-card .quem{font-weight:900;overflow-wrap:anywhere}
+.som-card .mus{color:#c4b5fd;font-weight:800;margin-top:3px;overflow-wrap:anywhere}
+.som-card .ded{color:var(--dim);font-size:.92rem;line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+.som-card a{color:var(--green);font-weight:800;text-decoration:none;font-size:.92rem}
+.som-playlist{margin-top:16px;color:var(--dim);font-weight:700}
+.som-playlist a{color:var(--green);font-weight:900;text-decoration:none}
+
+#pediu-o-som{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -154,6 +165,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 <p class="sub">Cada edição junta o que rolou nas salas de games e futebol — sem inventar notícia: só o que a comunidade viveu.</p>
 <div id="jornal-box" aria-live="polite"><div class="glass empty"><p>Carregando edições…</p></div></div>
 <p class="updated" id="updated"></p>
+</section>
+
+
+<section class="blk" id="pediu-o-som">
+<p class="kicker">🎵 Pediu o som</p>
+<h2>Fez 3, pede o som</h2>
+<p class="sub">Quadro fixo do torneio FutGamer: quem marca <strong>3 ou mais gols numa partida</strong> (Copa Bola na Rede ou X1 PES) pede 1 música, e o <strong>campeão</strong> pede a de encerramento. Dedicatória é zoação leve; letra pesada a moderação veta. Nome, artista e link oficial — sem tocar a música inteira.</p>
+<div id="som-box" aria-live="polite"><div class="glass empty"><p>Carregando pedidos…</p></div></div>
+<p class="som-playlist" id="som-playlist">🎧 Playlist da edição em breve.</p>
 </section>
 
 <section class="blk" id="como-aparece">
@@ -240,6 +260,38 @@ fetch(DATA_URL,{headers:{'Accept':'application/json'}})
     }
   })
   .catch(function(){document.getElementById('jornal-box').innerHTML=emptyState();});
+
+// Quadro "Pediu o som": mesma fonte do telão/página do torneio. Só leitura, sem envio automático.
+function somVazio(){
+  return '<div class="glass empty"><span class="big">🎵</span><h3>Ninguém pediu o som ainda</h3>'
+    + '<p>O quadro estreia no primeiro hat-trick do torneio: fez 3 gols numa partida, pede a música e aparece aqui com placar e dedicatória. O campeão também pede a de encerramento.</p>'
+    + '<a class="btn btn-main" href="/torneios/#pede-som">Ver a regra no torneio →</a></div>';
+}
+function linkHttps(v){return /^https:\/\//i.test(String(v||''))?String(v):'';}
+fetch('/api/torneio',{headers:{'Accept':'application/json'},cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){
+    var pedidos=(Array.isArray(d.pedidosMusica)?d.pedidosMusica.slice():[])
+      .sort(function(a,b){return String(b.criadoEm||'').localeCompare(String(a.criadoEm||''));});
+    var box=document.getElementById('som-box');
+    if(!pedidos.length){box.innerHTML=somVazio();}
+    else{
+      box.innerHTML='<div class="som-grid">'+pedidos.map(function(pd){
+        var link=linkHttps(pd.link);
+        return '<div class="som-card"><div class="quem">'+(pd.tipo==='campeao'?'🏆 ':'🎵 ')+esc(pd.jogador)
+          +(pd.placar?' · '+esc(pd.placar):'')+(pd.partida?' · '+esc(pd.partida):'')+'</div>'
+          +'<div class="mus">'+esc(pd.musica)+(pd.artista?' — '+esc(pd.artista):'')+'</div>'
+          +(pd.dedicatoria?'<div class="ded">“'+esc(pd.dedicatoria)+'”</div>':'')
+          +(link?'<div class="ded"><a href="'+esc(link)+'" target="_blank" rel="noopener">Ouvir no link oficial ↗</a></div>':'')
+          +'</div>';
+      }).join('')+'</div>';
+    }
+    var play=linkHttps(d.playlistUrl);
+    document.getElementById('som-playlist').innerHTML=play
+      ? '🎧 <a href="'+esc(play)+'" target="_blank" rel="noopener">Playlist da edição — ouve os pedidos ↗</a>'
+      : '🎧 Playlist da edição em breve.';
+  })
+  .catch(function(){document.getElementById('som-box').innerHTML=somVazio();});
 </script>
 </body>
 </html>

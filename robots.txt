@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /torneios/admin/
+Disallow: /torneios/telao/
+Disallow: /painel.html
+Disallow: /preview.html
 
 Sitemap: https://davirian.live/sitemap.xml
