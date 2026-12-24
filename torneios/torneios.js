@@ -8,7 +8,7 @@
     whatsapp: '5571996815876',
     edicao: 'Edição #1',
     jogo: 'PES 2014 / PPSSPP Online',
-    cupom: 'TORNEIO10'
+    cupom: ''
   };
 
   function el(tag, className, text) {
