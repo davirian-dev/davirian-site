@@ -13,8 +13,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
-  <title>Jogadores & Ranking FutGamer · Davirian</title>
-  <meta name="description" content="Perfil do jogador da comunidade FutGamer: patente, nível, XP, moedas, sequência e ranking da semana das salas de games e futebol de Salvador.">
+  <title>Jogadores & Ranking FutGamer (em breve) · Davirian</title>
+  <meta name="description" content="Perfil do jogador FutGamer em breve: o bot ainda não entrou nos grupos, então XP, patente e ranking ainda não estão contando. Quando ligar, começa do zero pra todo mundo.">
   <meta name="theme-color" content="#0a0d0b">
   <link rel="canonical" href="https://davirian.live/jogadores/">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
@@ -24,7 +24,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davirian.live/jogadores/">
   <meta property="og:title" content="Jogadores & Ranking FutGamer · Davirian">
-  <meta property="og:description" content="Patente, nível, XP, moedas e ranking da semana da comunidade FutGamer.">
+  <meta property="og:description" content="Patente, nível, XP e ranking da FutGamer em breve — ainda não estão contando.">
   <meta property="og:image" content="https://davirian.live/assets/og_preview_1200x630.png">
   <meta property="og:image:secure_url" content="https://davirian.live/assets/og_preview_1200x630.png">
   <meta property="og:image:type" content="image/png">
@@ -34,13 +34,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://davirian.live/jogadores/">
   <meta name="twitter:title" content="Jogadores & Ranking FutGamer · Davirian">
-  <meta name="twitter:description" content="Patente, nível, XP, moedas e ranking da semana da comunidade FutGamer.">
+  <meta name="twitter:description" content="Patente, nível, XP e ranking da FutGamer em breve — ainda não estão contando.">
   <meta name="twitter:image" content="https://davirian.live/assets/og_preview_1200x630.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Jogadores & Ranking FutGamer","url":"https://davirian.live/jogadores/","description":"Perfil do jogador, patentes, XP e ranking da semana da comunidade FutGamer.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Comunidade Davirian FutGamer & Dev Tech","url":"https://davirian.live/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Jogadores & Ranking FutGamer","url":"https://davirian.live/jogadores/","description":"Perfil do jogador, patentes, XP e ranking da FutGamer em breve; ainda não estão contando.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Comunidade Davirian FutGamer & Dev Tech","url":"https://davirian.live/"}}
   </script>
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -119,6 +119,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 @media(min-width:860px){.cta-bar{display:none}body{padding-bottom:0}}
 .reveal{animation:rise .4s cubic-bezier(.22,1,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:480px){h1{font-size:2rem}h2{font-size:1.55rem}.badge{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -129,30 +130,30 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 
 <div class="wrap">
 <section class="hero reveal">
-<span class="badge"><i></i> FutGamer · Perfil do jogador</span>
+<span class="badge"><i></i> FutGamer · Perfil do jogador · em breve</span>
 <h1>Teu nick, tua <span class="grn">patente</span>,<br>teu <span class="out">ranking</span>.</h1>
-<p class="lead">Quem joga e participa das salas ganha identidade na comunidade: perfil de jogador, patente por participação, XP no dia a dia e moeda pra trocar dentro da FutGamer. Sem expor número de ninguém.</p>
+<p class="lead"><strong>Em breve — ainda não está contando.</strong> O bot ainda não entrou nos 8 grupos da FutGamer, então hoje ninguém ganha XP, patente, moeda ou posição em ranking por participar das salas. Quando o bot entrar e o sistema ligar, a contagem começa do zero pra todo mundo, com ranking da semana. Sem expor número de ninguém.</p>
 </section>
 
 <section class="blk" id="ranking">
 <p class="kicker">🏆 Ranking da semana</p>
-<h2>Quem tá voando nas salas</h2>
-<p class="sub">O ranking soma o XP da semana nas salas da FutGamer. Patente é o histórico; XP é o jogo do dia a dia.</p>
+<h2>Ranking da semana — em breve</h2>
+<p class="sub">Quando ligar, o ranking vai somar o XP da semana nas salas e recomeçar a cada semana. Por enquanto não há ranking: o bot ainda não mede as salas.</p>
 <div id="ranking-box" aria-live="polite"><div class="glass empty"><p>Carregando ranking…</p></div></div>
 </section>
 
 <section class="blk" id="perfis">
 <p class="kicker">🎮 Perfis</p>
 <h2>Jogadores da comunidade</h2>
-<p class="sub">Card de cada jogador com jogo, plataforma, bairro, time e posição — do jeito que ele cadastrou no bot.</p>
+<p class="sub">Quando ligar, o card de cada jogador aparece aqui com jogo, plataforma, bairro, time e posição. Por enquanto não há perfis publicados.</p>
 <div id="jogadores-box" aria-live="polite"><div class="glass empty"><p>Carregando jogadores…</p></div></div>
 <p class="updated" id="updated"></p>
 </section>
 
 <section class="blk" id="patentes">
 <p class="kicker">⭐ Patentes</p>
-<h2>A escada da FutGamer</h2>
-<p class="sub">Patente sobe com participação nas salas. Ninguém compra patente: ela é o histórico de quem aparece.</p>
+<h2>A escada planejada da FutGamer</h2>
+<p class="sub">Desenho do que vem quando o bot entrar nos grupos — ainda não vale, ninguém está subindo patente hoje. Ninguém vai comprar patente: ela será o histórico de quem aparece.</p>
 <div class="ladder">
 <div class="glass rung"><span class="ico">🌱</span><h3>Noob</h3><p>Chegou agora, criou o perfil e tá conhecendo as salas.</p></div>
 <div class="glass rung"><span class="ico">💬</span><h3>Resenha</h3><p>50+ mensagens. Já virou figura conhecida na conversa.</p></div>
@@ -164,14 +165,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 
 <section class="blk" id="xp">
 <p class="kicker">🪙 XP &amp; moedas</p>
-<h2>Como ganha, onde troca</h2>
+<h2>Como vai funcionar quando ligar</h2>
+<p class="sub">Tudo abaixo é o plano, não o presente: sem o bot nos grupos, nada disso está rendendo XP ou moeda hoje.</p>
 <div class="grid">
-<div class="glass card"><span class="ico">💬</span><h3>Participar das salas</h3><p>XP por mensagem com pausa anti-spam: vale presença de verdade, não flood.</p></div>
-<div class="glass card"><span class="ico">🧠</span><h3>Quiz e bolão</h3><p>Acertou, ganhou XP. Bolão da rodada também vale moeda.</p></div>
-<div class="glass card"><span class="ico">⚽</span><h3>Pelada e torneio X1</h3><p>Presença confirmada e vitória rendem XP e selo no perfil.</p></div>
-<div class="glass card"><span class="ico">🔥</span><h3>Sequência diária</h3><p>Aparecer todo dia mantém a sequência acesa e acelera o nível.</p></div>
-<div class="glass card"><span class="ico">📰</span><h3>Jornal FutGamer</h3><p>Apareceu no <a href="/jornal/" style="color:var(--green);font-weight:700">Jornal</a>, ganha selo de aparições no card.</p></div>
-<div class="glass card"><span class="ico">🪙</span><h3>Onde troca a moeda</h3><p>Entrada em torneio, desconto na FutStore e destaque no Jornal. É jogo interno da comunidade, sem dinheiro no começo.</p></div>
+<div class="glass card"><span class="ico">💬</span><h3>Participar das salas</h3><p>Plano: XP por mensagem com pausa anti-spam, valendo presença de verdade, não flood.</p></div>
+<div class="glass card"><span class="ico">🧠</span><h3>Quiz e bolão</h3><p>Plano: acertar quiz e bolão render XP/moeda quando essas dinâmicas estiverem ligadas.</p></div>
+<div class="glass card"><span class="ico">⚽</span><h3>Pelada e torneio X1</h3><p>Plano: presença confirmada e vitória renderem XP e selo no perfil.</p></div>
+<div class="glass card"><span class="ico">🔥</span><h3>Sequência diária</h3><p>Plano: aparecer todo dia manter a sequência acesa.</p></div>
+<div class="glass card"><span class="ico">📰</span><h3>Jornal FutGamer</h3><p>Plano: aparecer no <a href="/jornal/" style="color:var(--green);font-weight:700">Jornal</a> render selo de aparições no card.</p></div>
+<div class="glass card"><span class="ico">🪙</span><h3>Moeda: ainda não existe</h3><p>Não há moeda pra ganhar nem trocar hoje, e nenhum desconto ou entrada está prometido por ela. Se ela nascer, as regras aparecem aqui antes de valer.</p></div>
 </div>
 </section>
 
@@ -180,8 +182,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 20px;colo
 <h2>Teu perfil em 3 passos</h2>
 <div class="steps">
 <div class="glass step"><b class="n">01</b><h3>Entra na comunidade</h3><p>Acesso gratuito pelo WhatsApp, nas salas que combinam contigo: games, futebol, setup, tech e resenha.</p></div>
-<div class="glass step"><b class="n">02</b><h3>Cria o perfil com o bot</h3><p>Cadastro no PV do bot: nick, jogo, plataforma, bairro, time e posição. Nada de dado sensível, nada de número exposto.</p></div>
-<div class="glass step"><b class="n">03</b><h3>Card aparece aqui</h3><p>Teu card entra nesta página e o XP passa a contar nas salas — patente, ranking e Jornal usam o mesmo perfil. No bot: <code>!perfil</code> e <code>!rank</code>.</p></div>
+<div class="glass step"><b class="n">02</b><h3>Quando o bot entrar</h3><p>O cadastro de perfil (nick, jogo, plataforma, bairro, time e posição) abre quando o bot estiver nos grupos. Nada de dado sensível, nada de número exposto.</p></div>
+<div class="glass step"><b class="n">03</b><h3>Contagem do zero</h3><p>Na largada, todo mundo começa do zero: card nesta página, XP nas salas, patente, ranking da semana e Jornal no mesmo perfil.</p></div>
 </div>
 </section>
 
@@ -210,7 +212,7 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function num(v){var n=Number(v);return isFinite(n)?n.toLocaleString('pt-BR'):'0';}
 function emptyState(){
   return '<div class="glass empty"><span class="big">🎮</span><h3>Primeiros jogadores em breve</h3>'
-    + '<p>Os primeiros jogadores em breve — entra na comunidade e cria teu perfil com o bot pra ser um dos primeiros cards desta página, já largando na frente no ranking da semana.</p>'
+    + '<p>Em breve: o bot ainda não entrou nos grupos, então XP e ranking ainda não estão contando. Quando ligar, começa do zero pra todo mundo.</p>'
     + '<a class="btn btn-main" href="https://chat.whatsapp.com/DN16A8V2uPH9BU7olKQicY" target="_blank" rel="noopener">Entrar na comunidade →</a>'
     + '<a class="btn btn-ghost" href="/jornal/">Ver o Jornal FutGamer</a></div>';
 }
