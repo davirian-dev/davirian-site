@@ -296,8 +296,10 @@
 
         <div class="panel fut-panel">
           <h2>👕 Fardamento de Várzea / Pelada (FutStore)</h2>
-          <p class="sub">Quer fazer o uniforme ou colete do seu time/baba? Peça orçamento direto no WhatsApp da <b>FutStore Brasil</b>.</p>
-          <form id="form-fardamento">
+          <p class="sub"><b>Pausado no momento:</b> a FutStore está com as vendas pausadas, sem pedidos nem orçamentos de fardamento agora e sem data prometida pra voltar. O formulário abaixo fica visível só como referência e volta a funcionar quando a loja reabrir. Não envie Pix nem pedido em nome da FutStore.</p>
+          <form id="form-fardamento" aria-describedby="fardamento-pausado">
+            <p id="fardamento-pausado" class="sub">⏸️ Pedidos de fardamento pausados — sem orçamento no momento.</p>
+            <fieldset disabled style="border:0;padding:0;margin:0;min-width:0">
             <div class="field">
               <label for="f-time">Nome do time / pelada</label>
               <input id="f-time" type="text" required maxlength="40" placeholder="Ex.: Baba da Terça FC">
@@ -310,7 +312,8 @@
               <label for="f-cor">Cor / estilo desejado</label>
               <input id="f-cor" type="text" maxlength="50" placeholder="Ex.: Preto e verde com escudo e nome">
             </div>
-            <button type="submit" class="btn btn-main" style="width:100%">Pedir orçamento no WhatsApp →</button>
+            <button type="submit" class="btn btn-main" style="width:100%" disabled>Pausado — sem pedidos no momento</button>
+            </fieldset>
           </form>
         </div>
       </div>

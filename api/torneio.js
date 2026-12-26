@@ -12,10 +12,13 @@ module.exports = async (req, res) => {
     if (/^55\d{10}$/.test(estado.whatsappNumero || '')) {
       estado.whatsappNumero = estado.whatsappNumero.slice(0, 4) + '9' + estado.whatsappNumero.slice(4);
     }
-    // Edição em breve não tem data nem Pix: não anunciar dia/hora nem chave antes de abrir.
+    // Edição em breve não tem data, Pix nem cupom: não anunciar dia/hora, chave
+    // nem cupom antes de abrir (a página diz "sem cupom ativo por enquanto").
+    // Zera aqui, na leitura pública do estado, mesmo que a store guarde valor antigo.
     if ((estado.statusKey || '') === 'em-breve') {
       estado.dataHora = 'Em breve · a anunciar';
       estado.chavePix = '';
+      estado.cupomFutStore = '';
     }
     return res.status(200).json(estado);
   } catch (e) {

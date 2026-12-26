@@ -151,21 +151,22 @@
 
   function renderTorneio(data) {
     renderSom(data);
-    state.pix = data.chavePix || state.pix;
+    var emBreve = (data.statusKey || '') === 'em-breve';
+    if (emBreve) { data.dataHora = 'Em breve · a anunciar'; data.chavePix = ''; data.cupomFutStore = ''; }
+    state.pix = emBreve ? '' : (data.chavePix || state.pix);
     state.whatsapp = data.whatsappNumero || state.whatsapp;
       if (/^55\d{10}$/.test(state.whatsapp)) state.whatsapp = state.whatsapp.slice(0, 4) + '9' + state.whatsapp.slice(4);
-      if ((data.statusKey || '') === 'em-breve') { data.dataHora = 'Em breve · a anunciar'; data.chavePix = ''; }
     state.edicao = data.edicao || state.edicao;
     state.jogo = data.jogo || state.jogo;
-    state.cupom = data.cupomFutStore || state.cupom;
+    state.cupom = emBreve ? '' : (data.cupomFutStore || state.cupom);
 
     setText('t-status', data.status);
     setText('t-edicao', data.edicao);
     setText('t-subtitulo', data.subtitulo);
     setText('t-jogo', data.jogo);
     setText('t-data', data.dataHora);
-    setText('t-inscricao', data.inscricaoValor);
-    setText('t-premio', data.premiacaoValor);
+    setText('t-inscricao', data.inscricaoValor ? data.inscricaoValor + (emBreve ? ' quando abrir' : '') : data.inscricaoValor);
+    setText('t-premio', data.premiacaoValor ? data.premiacaoValor + (emBreve ? ' quando abrir' : '') : data.premiacaoValor);
     var abertas = /aberta/i.test(data.status || '') && !!state.pix;
     var aoVivo = data.statusKey === 'ao-vivo';
     var encerrado = data.statusKey === 'encerrado';

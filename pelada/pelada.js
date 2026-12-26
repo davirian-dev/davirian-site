@@ -460,10 +460,14 @@
       });
     });
 
+    // FutStore pausada (26/12/2026): fardamento sem pedido/orcamento ate a loja
+    // reabrir com OK do Davi. Religar = tirar o fieldset disabled do HTML e esta trava.
+    var FUTSTORE_PAUSADA = true;
     var formFard = document.getElementById('form-fardamento');
     if (formFard) {
       formFard.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (FUTSTORE_PAUSADA) { alert('Fardamento pausado no momento: a FutStore está com as vendas pausadas, sem pedidos nem orçamentos agora.'); return; }
         var nomeTime = (document.getElementById('f-time').value || '').trim();
         var qtd = (document.getElementById('f-qtd').value || '').trim();
         var cor = (document.getElementById('f-cor').value || '').trim();
