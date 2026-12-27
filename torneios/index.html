@@ -52,10 +52,10 @@
       border-bottom:1px solid var(--line);
     }
     .nav{display:flex;align-items:center;gap:14px;padding:12px 18px;max-width:1120px;margin:auto}
-    .logo{font-weight:900;letter-spacing:.02em;color:var(--tx);text-decoration:none}
+    .logo{font-weight:900;letter-spacing:.02em;color:var(--tx);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
     .logo b{color:var(--green)}
     .nav nav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.92rem;font-weight:600}
-    .nav a{color:var(--dim);text-decoration:none}
+    .nav a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
     .nav a:hover,.nav a.active{color:var(--tx)}
     .nav .cta{background:var(--green);color:#04150b;padding:9px 16px;border-radius:999px;font-weight:800}
     @media(max-width:680px){.nav nav a:not(.cta):not(.keep){display:none}}
@@ -203,7 +203,8 @@
     .som-playlist{margin-top:16px;color:var(--dim);font-weight:700}
     .som-playlist a{color:var(--green);font-weight:900;text-decoration:none}
     footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 36px;color:var(--dim);font-size:.9rem}
-    footer a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px}
+    footer > div{display:flex;flex-wrap:wrap;gap:4px 16px}
+    footer a{color:var(--dim);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
     footer a:hover{color:var(--tx)}
     #pede-som{scroll-margin-top:84px}
   </style>
