@@ -25,7 +25,12 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'POST') return res.status(405).json({ erro: 'método não permitido' });
 
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    let body = {};
+    try {
+      body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    } catch {
+      return res.status(400).json({ erro: 'JSON inválido' });
+    }
     const op = String(body.op || '');
 
     if (op === 'setup' || op === 'login') {
