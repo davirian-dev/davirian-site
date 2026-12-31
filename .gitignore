@@ -2,3 +2,10 @@
 .idea/
 *.log
 .env
+.env.*
+*.local
+*.db
+*.db-wal
+*.db-shm
+*.bak
+node_modules/

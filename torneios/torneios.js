@@ -27,23 +27,32 @@
 
   function copyWithFeedback(button, textToCopy, defaultLabel) {
     if (!button) return;
-    var done = function () {
-      button.textContent = 'Copiado!';
+    var showFeedback = function (label) {
+      button.textContent = label;
       setTimeout(function () {
         button.textContent = defaultLabel;
       }, 1800);
     };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(textToCopy).then(done).catch(done);
-    } else {
+    var fallbackCopy = function () {
       var temp = document.createElement('textarea');
       temp.value = textToCopy;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
       document.body.appendChild(temp);
       temp.select();
-      try { document.execCommand('copy'); } catch (e) {}
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
       document.body.removeChild(temp);
-      done();
+      showFeedback(copied ? 'Copiado!' : 'Falha ao copiar');
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy)
+        .then(function () { showFeedback('Copiado!'); })
+        .catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
   }
 

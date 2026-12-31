@@ -385,14 +385,29 @@
       btnCopy.addEventListener('click', function () {
         if (!lastTeams.length) return;
         var text = buildWhatsAppText();
-        var done = function () {
-          btnCopy.textContent = 'Escalação copiada! ✅';
+        var showCopyMsg = function (label) {
+          btnCopy.textContent = label;
           setTimeout(function () { btnCopy.textContent = 'Copiar pro WhatsApp 📋'; }, 1800);
         };
+        var fallbackCopy = function () {
+          var temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          var copied = false;
+          try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+          document.body.removeChild(temp);
+          showCopyMsg(copied ? 'Escalação copiada! ✅' : 'Falha ao copiar');
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(done);
+          navigator.clipboard.writeText(text)
+            .then(function () { showCopyMsg('Escalação copiada! ✅'); })
+            .catch(fallbackCopy);
         } else {
-          done();
+          fallbackCopy();
         }
       });
     }
