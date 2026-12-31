@@ -8,7 +8,9 @@ function chamarStore(method, path, body, extraHeaders) {
     const caB64 = process.env.TORNEIO_STORE_CA_B64 || '';
     if (!base || !secret) return reject(new Error('store não configurado'));
     const url = new URL(path, base);
+    if (url.protocol !== 'https:') return reject(new Error('protocolo inválido'));
     const data = body ? JSON.stringify(body) : null;
+    const MAX_BYTES = 1024 * 1024;
     const req = https.request({
       hostname: url.hostname,
       port: url.port || 443,
@@ -25,8 +27,20 @@ function chamarStore(method, path, body, extraHeaders) {
       },
     }, (res) => {
       const chunks = [];
-      res.on('data', (c) => chunks.push(c));
+      let total = 0;
+      let aborted = false;
+      res.on('data', (c) => {
+        total += c.length;
+        if (total > MAX_BYTES) {
+          aborted = true;
+          res.destroy();
+          reject(new Error('resposta excedeu limite'));
+          return;
+        }
+        chunks.push(c);
+      });
       res.on('end', () => {
+        if (aborted) return;
         let json = null;
         try { json = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch {}
         resolve({ status: res.statusCode, json });
