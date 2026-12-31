@@ -15,7 +15,7 @@ function chamarStore(method, path, body, extraHeaders) {
       path: url.pathname,
       method,
       ca: caB64 ? Buffer.from(caB64, 'base64').toString('utf8') : undefined,
-      rejectUnauthorized: !!caB64,
+      rejectUnauthorized: true,
       timeout: 8000,
       headers: {
         Authorization: 'Bearer ' + secret,

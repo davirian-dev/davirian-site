@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
       message += `\n- Detalhes do projeto: ${notes}`;
     }
     const encoded = encodeURIComponent(message);
-    btnSendBudget.href = `https://wa.me/557196815876?text=${encoded}`;
+    btnSendBudget.href = `https://wa.me/5571996815876?text=${encoded}`;
   }
 
   serviceButtons.forEach(btn => {
