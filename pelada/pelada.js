@@ -482,13 +482,13 @@
     if (formFard) {
       formFard.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (FUTSTORE_PAUSADA) { alert('Fardamento pausado no momento: a FutStore está com as vendas pausadas, sem pedidos nem orçamentos agora.'); return; }
+        if (FUTSTORE_PAUSADA) { alert('Fardamento pausado no momento: as vendas estão pausadas, sem pedidos nem orçamentos agora.'); return; }
         var nomeTime = (document.getElementById('f-time').value || '').trim();
         var qtd = (document.getElementById('f-qtd').value || '').trim();
         var cor = (document.getElementById('f-cor').value || '').trim();
         if (!nomeTime) return;
         var msg =
-          'Olá Davi! Vim pelo Sorteador de Peladas (davirian.live/pelada) e quero orçamento de fardamento na FutStore:\n' +
+          'Olá Davi! Vim pelo Sorteador de Peladas (davirian.live/pelada) e quero orçamento de fardamento:\n' +
           '• Time/Pelada: ' + nomeTime + '\n' +
           '• Quantidade: ' + qtd + ' camisas\n' +
           (cor ? '• Estilo/Cor: ' + cor : '');

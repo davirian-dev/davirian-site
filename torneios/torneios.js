@@ -198,8 +198,6 @@
     setText('t-pix', state.pix || '—');
     setText('t-cupom', state.cupom);
 
-    var futLink = document.getElementById('link-futstore');
-    if (futLink && data.futStoreUrl) futLink.href = data.futStoreUrl;
     var comLink = document.getElementById('link-comunidade');
     if (comLink && data.grupoComunidade) comLink.href = data.grupoComunidade;
 

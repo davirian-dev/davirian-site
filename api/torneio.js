@@ -4,11 +4,9 @@ const { chamarStore } = require('./_torneio-store');
 const PUBLIC_FIELDS = [
   'chaveamento',
   'chavePix',
-  'cupomFutStore',
   'dataHora',
   'divisao',
   'edicao',
-  'futStoreUrl',
   'grupoComunidade',
   'inscricaoValor',
   'inscritos',
@@ -46,7 +44,6 @@ module.exports = async (req, res) => {
     if ((estado.statusKey || '') === 'em-breve') {
       estado.dataHora = 'Em breve · a anunciar';
       estado.chavePix = '';
-      estado.cupomFutStore = '';
     }
     return res.status(200).json(estado);
   } catch (e) {
