@@ -1,4 +1,4 @@
-const CACHE_NAME = 'davirian-pwa-v2';
+const CACHE_NAME = 'davirian-pwa-v3';
 const CORE_ASSETS = [
   '/',
   '/torneios/',
